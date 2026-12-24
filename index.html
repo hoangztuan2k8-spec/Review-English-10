@@ -35,7 +35,7 @@ footer{text-align:center;color:var(--muted);padding:24px}
 .option input{margin-top:4px;accent-color:var(--primary)}.option:has(input:checked){border-color:var(--primary);background:var(--soft)}
 .feedback{margin-top:12px;padding:12px;border-radius:11px;font-size:14px;background:#f5f7fb;border:1px solid var(--line)}
 .feedback.good{background:#edfaf4;border-color:#bcebd3}.feedback.bad{background:#fff2f2;border-color:#f2caca}
-.feedback p{margin:7px 0}.action:disabled{opacity:.6;cursor:not-allowed}
+.feedback p{margin:7px 0}.action:disabled{opacity:.6;cursor:not-allowed}.study-note{margin-top:9px;padding:10px 12px;border-radius:9px;background:#f4f2ff;color:#39317f}.option.correct-answer{border-color:var(--green);background:#eaf8f1}.option.chosen-wrong{border-color:var(--red);background:#fff0f0}
 .passage{font-size:14px;line-height:1.7}.passage div{margin-top:8px}
 @media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:14px}.part-grid{grid-template-columns:1fr}}
 </style></head>
@@ -180,28 +180,53 @@ function renderQuestions(){
     <div class="q-head"><span class="tag">Câu ${idx+1}</span><span class="muted">Ôn tập · Không tính điểm</span></div>
     <h3>${q.q}</h3>
     <div class="options">${opts.map((o,j)=>`<label class="option"><input type="radio" name="q${idx}" value="${o.orig}"><span>${o.html.replace(/^[A-D]\.\s*/,"")}</span></label>`).join("")}</div>
-    <button class="action primary check-one" data-idx="${idx}">Kiểm tra</button>
+    <p class="hint select-hint">Chọn một đáp án để xem kết quả ngay.</p>
     <div class="feedback" id="fb${idx}" hidden></div>
    </article>`;
  }).join("");
- document.querySelectorAll(".check-one").forEach(b=>b.addEventListener("click",()=>checkOne(+b.dataset.idx)));
+ document.querySelectorAll(`#questionList input[type="radio"]`).forEach(input=>input.addEventListener("change",()=>checkOne(+input.name.slice(1))));
+}
+function studyTip(q){
+ const notes={
+  pron:"Phát âm: so sánh đúng phần được gạch chân và đối chiếu IPA; đừng chọn chỉ vì mặt chữ giống nhau. Trọng âm: đọc từng từ thành tiếng và xác định âm tiết được nhấn (dấu ˈ đứng trước âm tiết nhấn).",
+  vocab:"Cách làm: đọc cả câu, xác định từ loại cần điền, sau đó kiểm tra nghĩa và cụm từ thường đi cùng (collocation). Với thì, tìm dấu hiệu thời gian trước khi chọn.",
+  dialog:"Cách làm: xác định chức năng câu nói (khen, mời, hỏi, đồng ý/từ chối). Khi sắp xếp, tìm lời mở đầu, câu phản hồi liên quan và câu kết; chú ý đại từ và từ nối.",
+  cloze:"Cách làm: nhìn cả phần trước và sau chỗ trống. Xác định từ loại, cấu trúc đi kèm và quan hệ nghĩa. Ví dụ: because + mệnh đề; because of + cụm danh từ; while + mệnh đề.",
+  read:"Cách làm: đọc câu hỏi trước, gạch từ khóa, tìm đoạn chứa thông tin tương ứng rồi đọc cả câu để kiểm tra ngữ cảnh. Không chọn chỉ vì thấy từ giống trong bài."
+ };
+ const formulas={
+  pron:"Quy tắc: cùng chữ cái chưa chắc cùng âm. Ví dụ: ea có thể là /iː/ (sea) hoặc /e/ (bread); -ed có thể là /t/, /d/ hoặc /ɪd/.",
+  vocab:"Ghi nhớ: a/an/the + (tính từ) + danh từ; be/seem/become + tính từ; trạng từ thường bổ nghĩa cho động từ.",
+  dialog:"Mẫu lời mời: Would you like to ...? / Do you want to ...? · Nhận lời: I'd love to. · Cảm ơn lời khen: Thank you. / That's very kind of you.",
+  cloze:"Cấu trúc thường gặp: because + S + V; because of + N/V-ing; while + S + V; so that + S + can/could + V.",
+  read:"Chiến thuật: Skim (nắm ý chính) → Scan (tìm từ khóa) → đọc câu chứa bằng chứng → đối chiếu đáp án."
+ };
+ return `<div class="study-note"><p><b>📌 Kiến thức cần nhớ:</b> ${formulas[q.g]||""}</p><p><b>💡 Mẹo tránh chọn sai:</b> ${notes[q.g]||"Đọc kỹ câu hỏi và đối chiếu bằng chứng trước khi chọn."}</p></div>`;
 }
 function checkOne(idx){
  if(checked.has(idx))return;
  const selected=document.querySelector(`input[name="q${idx}"]:checked`);
- if(!selected){alert("Bạn hãy chọn một đáp án trước nhé.");return;}
+ if(!selected)return;
  const q=activeQuestions[idx], chosen=+selected.value, correct=chosen===q.a;
  checked.add(idx);
- document.querySelectorAll(`input[name="q${idx}"]`).forEach(x=>x.disabled=true);
- const btn=document.querySelector(`.check-one[data-idx="${idx}"]`);btn.disabled=true;btn.textContent="Đã kiểm tra";
- const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback "+(correct?"good":"bad");
+ const card=document.querySelector(`#q${idx}`);
+ document.querySelectorAll(`input[name="q${idx}"]`).forEach(x=>{
+   x.disabled=true;
+   const label=x.closest('.option');
+   if(+x.value===q.a)label.classList.add('correct-answer');
+   if(+x.value===chosen&&!correct)label.classList.add('chosen-wrong');
+ });
+ card.classList.add('locked');
+ const chosenText=q.opts[chosen].replace(/^[A-D]\.\s*/,"");
  const correctText=q.opts[q.a].replace(/^[A-D]\.\s*/,"");
  let extra="";
  if(q.g==="pron"){
-   const guide=q.pronGuide||pronunciation[q.n]||q.e;
-   extra=`<p><b>Cách phát âm:</b> ${guide}</p><p class="hint">IPA: /.../ là ký hiệu phiên âm quốc tế. Phần gạch chân là phần cần tập trung đọc.</p>`;
+   const guide=q.pronGuide||pronunciation[q.n]||"Hãy đọc từng từ, tập trung vào phần gạch chân; đối chiếu IPA trong phần giải thích.";
+   extra=`<p><b>🗣️ Cách phát âm từng lựa chọn:</b> ${guide}</p>`;
  }
- fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p><p><b>Ghi nhớ:</b> ${currentGroup.rule}</p>${extra}`;
+ const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback "+(correct?"good":"bad");
+ fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b><p><b>Bạn đã chọn:</b> ${letters[chosen]}. ${chosenText}</p>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p>${extra}${studyTip(q)}`;
+ const hint=card.querySelector('.select-hint');if(hint)hint.textContent="Đã ghi nhận câu trả lời. Câu này đã được khóa.";
 }
 function backHome(){renderHome();}
 function newSet(){startPart(currentGroup.id);}
