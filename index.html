@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Tiếng Anh 10 – Cuối học kì I</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17233b;--muted:#64748b;--primary:#5367e8;--soft:#edf0ff;--green:#16845b;--red:#d34c55;--line:#e4e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#394fc8,#7586f2);color:white;padding:28px 18px 34px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}header h1{font-size:clamp(24px,5vw,36px);margin:0 0 6px}header p{margin:0;color:#e8ebff}
+main{padding:22px 0 60px}.panel,.question,.passage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 5px 18px #1b2c5010}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-10px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--primary)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,.action{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;background:var(--soft);color:#3343aa}.tab.active,.action.primary{background:var(--primary);color:white}.action.secondary{background:#eef2f7;color:#334155}.action:disabled{opacity:.45;cursor:not-allowed}
+.section-title{margin:26px 0 10px;font-size:20px}.hint{color:var(--muted);font-size:14px}.question h3{font-size:16px;margin:0 0 12px}.qnum{color:var(--primary);font-weight:800;margin-right:6px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}.opt:has(input:checked){border-color:var(--primary);background:#f4f5ff}.opt input{margin-top:5px;accent-color:var(--primary)}
+.feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;font-size:14px}.feedback.show{display:block}.correct{background:#eaf8f1;color:#116644}.wrong{background:#fff0f0;color:#a52e39}
+.question.locked .opt{pointer-events:none;opacity:.78}.question.locked .opt.correct-answer{border-color:var(--green);background:#eaf8f1}.question.locked .opt.chosen-wrong{border-color:var(--red);background:#fff0f0}
+.passage{background:#fbfcff}.passage h3{margin:0 0 8px}.passage p{margin:8px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.progress{height:9px;background:#e7ebf3;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--primary);width:0;transition:width .2s}
+.hidden{display:none!important}.result{font-size:18px;font-weight:750}.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:24px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px 4px}.panel,.question,.passage{padding:14px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>📘 Ôn tập Tiếng Anh 10</h1><p>Cuối học kì I · Luyện tập theo Practice Test 3</p></div></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><b id="done">0/40</b><span class="small">Câu đã kiểm tra</span></div><div class="stat"><b id="score">0</b><span class="small">Điểm hiện tại</span></div><div class="stat"><b id="percent">0%</b><span class="small">Tỉ lệ đúng</span></div></div>
+<div class="panel" style="margin-top:18px"><b>Hướng dẫn</b><p class="hint">Chọn đáp án cho từng câu rồi nhấn <b>Kiểm tra</b>. Sau khi kiểm tra, câu trả lời sẽ được khóa để tránh sửa đáp án; đáp án đúng và giải thích chỉ hiện sau đó. Mỗi câu đúng được 0,25 điểm (tổng 10 điểm).</p>
+<div class="progress"><span id="bar"></span></div><div class="toolbar"><button class="action primary" id="checkAll">Nộp bài / Xem kết quả</button><button class="action secondary" id="reset">Làm lại từ đầu</button></div><div id="overall" class="result"></div></div>
+<nav id="tabs"><button class="tab active" data-group="all">Tất cả (1–40)</button><button class="tab" data-group="pron">Phát âm & trọng âm</button><button class="tab" data-group="vocab">Từ vựng & ngữ pháp</button><button class="tab" data-group="dialog">Giao tiếp & sắp xếp</button><button class="tab" data-group="cloze">Điền từ</button><button class="tab" data-group="read">Đọc hiểu</button></nav>
+<div id="quiz"></div>
+</main><footer>Được biên soạn từ các trang Practice Test 3 bạn gửi.</footer>
+<script>
+const questions = [
+{n:1,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. pop","B. idol","C. contest","D. top"],a:1,e:"“idol” có âm /aɪ/ ở phần gạch chân; các từ còn lại có âm /ɒ/."},
+{n:2,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. compare","B. album","C. talent","D. fan"],a:0,e:"Phần gạch chân trong “compare” phát âm khác âm /æ/ trong album, talent, fan."},
+{n:3,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. contest","B. talent","C. album","D. debate"],a:3,e:"contest, talent, album nhấn âm 1; debate nhấn âm 2."},
+{n:4,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. concert","B. award","C. release","D. compose"],a:0,e:"concert nhấn âm 1; award, release, compose nhấn âm 2."},
+{n:5,g:"vocab",q:"To celebrate 60 years of the Eurovision Song Contest, Australia has been given a place in the ____.",opts:["A. end","B. stop","C. final","D. bottom"],a:2,e:"“A place in the final” = một vị trí trong vòng chung kết."},
+{n:6,g:"vocab",q:"The tragic end of “Swan Lake” shows that magic is ____ over love.",opts:["A. power","B. powerful","C. powerless","D. powerfully"],a:2,e:"“Powerless over” = bất lực trước, không có sức mạnh để thắng."},
+{n:7,g:"vocab",q:"“Van Cao’s Tien Quan Ca was made into the national ____ of the Socialist Republic of Viet Nam.”",opts:["A. song","B. music","C. melody","D. anthem"],a:3,e:"“National anthem” là quốc ca."},
+{n:8,g:"vocab",q:"Chopin is one of the greatest romantic piano composers whose works are often technically ____.",opts:["A. demand","B. demanding","C. undemanding","D. demanded"],a:1,e:"“Demanding” là tính từ chỉ thứ đòi hỏi nhiều kỹ năng/nỗ lực."},
+{n:9,g:"vocab",q:"Fantasia Barrino ... released her first ____ Free Yourself, which earned three Grammy Award nominations.",opts:["A. album","B. live performance","C. local version","D. live programme"],a:0,e:"“Release an album” = phát hành một album."},
+{n:10,g:"vocab",q:"That teen idol was ____ to win second place in the Idol Contest in 2010.",opts:["A. talent","B. being talented","C. talented","D. talentless"],a:2,e:"Đáp án dự kiến của đề là “talented” (có tài). Câu in trong đề hơi thiếu tự nhiên; cách diễn đạt chuẩn hơn thường là “was talented enough to win”."},
+{n:11,g:"vocab",q:"Her teachers and schoolmates noticed her ____ a deep love of music during her childhood.",opts:["A. develop","B. to develop","C. developing","D. developed"],a:0,e:"Sau “notice + tân ngữ” có thể dùng động từ nguyên mẫu không “to” để diễn tả hành động được nhìn/nghe trọn vẹn: noticed her develop."},
+{n:12,g:"vocab",q:"A playoff is an extra game ... who both have the same scores ____ the winners.",opts:["A. decide","B. to decide","C. deciding","D. to deciding"],a:1,e:"“To decide the winners” diễn tả mục đích: trận đấu phụ được tổ chức để quyết định đội thắng."},
+{n:13,g:"vocab",q:"Hat Boi involves singing with distinctive vocal production techniques, symbolic gestures, ____ it is extremely difficult to perform ____ requires special training in the art form.",opts:["A. and – but","B. so – but","C. so – and","D. but – and"],a:2,e:"“So” nêu kết quả; “and” nối hai ý: rất khó biểu diễn và cần được đào tạo đặc biệt."},
+{n:14,g:"vocab",q:"Scenes in Cai Luong are elaborate ____ they are changed frequently throughout the play.",opts:["A. and","B. or","C. but","D. so"],a:0,e:"“And” nối hai đặc điểm của cảnh diễn: cầu kỳ và được thay đổi thường xuyên."},
+{n:15,g:"vocab",q:"Many “American Idol” contestants went on to become huge stars, ____ the popularity of “American Idol” began to decrease.",opts:["A. and","B. but","C. so","D. or"],a:1,e:"“But” diễn tả sự tương phản giữa việc thí sinh thành sao và độ phổ biến chương trình giảm."},
+{n:16,g:"vocab",q:"The first ever Junior Eurovision Song Contest (JESC) ____ in Denmark, in 2003.",opts:["A. took part","B. took place","C. took advantage","D. took care"],a:1,e:"“Take place” = diễn ra, được tổ chức."},
+{n:17,g:"vocab",q:"The latest disc is a worthy successor to their popular ____ album.",opts:["A. conclusion","B. introduction","C. ending","D. completion"],a:1,e:"“Debut album” là album đầu tay; gần nghĩa nhất trong lựa chọn là “introduction”."},
+{n:18,g:"vocab",q:"His latest album release is a compilation of his jazz works over the past decade. “Release” gần nghĩa nhất với:",opts:["A. news","B. collection","C. publication","D. notice"],a:2,e:"“Release” trong ngữ cảnh phát hành gần nghĩa với “publication”."},
+{n:19,g:"vocab",q:"Từ trái nghĩa với “amateur” trong câu “He was an amateur singer...” là:",opts:["A. young","B. skilled","C. special","D. professional"],a:3,e:"“Amateur” = nghiệp dư; trái nghĩa là “professional” = chuyên nghiệp."},
+{n:20,g:"vocab",q:"Từ trái nghĩa với “achievement” là:",opts:["A. failure","B. defeat","C. effort","D. misfortune"],a:0,e:"“Achievement” = thành tựu; trái nghĩa phù hợp nhất là “failure” = thất bại."},
+{n:21,g:"dialog",q:"A: “You really have an ear for pop music.” B: ____",opts:["A. No, I have two ears.","B. You’re right. Pop is great.","C. What’s the matter with my ear?","D. Thanks for your compliment."],a:3,e:"“Have an ear for music” là lời khen có khả năng cảm thụ âm nhạc; đáp lại bằng lời cảm ơn."},
+{n:22,g:"dialog",q:"A: “Comedy is the new rock-n-roll.” B: ____",opts:["A. I don’t like films.","B. Is the comedian hit by a rock?","C. I don’t get your point.","D. No, I’m not going to see it."],a:2,e:"Đây là cách nói ẩn dụ; “I don’t get your point” phù hợp khi chưa hiểu ý."},
+{n:23,g:"dialog",q:"Sắp xếp lời thoại: a) Linh kể về tiết mục và tiếng la hét; b) Linh đề xuất đặt quy tắc; c) Mai đồng ý và nói thêm về hành vi thiếu lịch sự.",opts:["A. b – a – c","B. c – a – b","C. a – c – b","D. b – c – a"],a:2,e:"a nêu vấn đề trước; c thể hiện đồng tình và bổ sung; b đưa ra giải pháp."},
+{n:24,g:"dialog",q:"Sắp xếp hội thoại Bao – Long về bài hát mới.",opts:["A. a – c – d – b – e","B. b – d – a – c – e","C. d – c – a – b – e","D. c – d – a – b – e"],a:1,e:"b: Bao báo đã thu âm xong; d: Long hỏi lý do viết; a: Bao kể cảm hứng; c: Long hỏi nhạc cụ; e: Bao trả lời."},
+{n:25,g:"dialog",q:"Sắp xếp email mời Nam tham gia lễ hội âm nhạc.",opts:["A. c – a – b – f – d – e","B. b – a – c – f – d – e","C. e – b – a – c – d – f","D. b – c – f – e – a – d"],a:3,e:"b giới thiệu lễ hội; c giải thích sự kiện; f nêu hoạt động; e nói vé miễn phí; a bổ sung màn trình diễn cuối; d lời mời."},
+{n:26,g:"dialog",q:"Sắp xếp đoạn văn giới thiệu nhóm nhạc ABBA.",opts:["A. e – b – a – c – d – f","B. b – c – f – e – a – d","C. c – a – b – f – d – e","D. b – a – c – f – d – e"],a:1,e:"b giới thiệu ABBA; c nêu thành viên; f nói về bước ngoặt nổi tiếng; e quá trình phát triển âm nhạc; a nêu hit; d kết luận về vị thế hiện nay."},
+{n:27,g:"dialog",q:"Sắp xếp các câu về sức ảnh hưởng của video âm nhạc.",opts:["A. c – b – d – a","B. b – d – a – c","C. a – d – c – b","D. a – c – d – b"],a:0,e:"c giới thiệu sức hút của video; b mô tả hình ảnh và vũ đạo; d giải thích tác dụng giải trí; a bổ sung thông điệp sâu sắc."},
+{n:28,g:"cloze",q:"The Beatles ... groups that have ____ enormous fame.",opts:["A. made","B. achieved","C. found","D. done"],a:1,e:"“Achieve fame” = đạt được danh tiếng."},
+{n:29,g:"cloze",q:"They were four boys from north of England and none of them had any ____ in music.",opts:["A. training","B. teaching","C. playing","D. performing"],a:0,e:"“Have training in music” = được đào tạo về âm nhạc."},
+{n:30,g:"cloze",q:"They were the first pop group to achieve great ____ from songs they had written themselves.",opts:["A. wealth","B. success","C. attainment","D. failure"],a:1,e:"Cụm đúng là “achieve success” = đạt được thành công."},
+{n:31,g:"cloze",q:"They stopped doing ____ performances in 1966 because it had become too dangerous for them.",opts:["A. direct","B. living","C. live","D. life"],a:2,e:"“Live performances” = các buổi biểu diễn trực tiếp."},
+{n:32,g:"cloze",q:"Today some of their songs ____ as famous as they were when they first came out.",opts:["A. become","B. remain","C. get","D. turned out"],a:1,e:"“Remain as famous as” = vẫn nổi tiếng như."},
+{n:33,g:"read",q:"Which activity is NOT mentioned as done during or after listening to music in paragraph 2?",opts:["A. Evaluating the piece and forming critical opinions.","B. Replicating the exact analytical process after it ends.","C. Exploring the historical background of the composer’s life.","D. Maintaining deep focus during the performance."],a:2,e:"Khám phá bối cảnh lịch sử của nhà soạn nhạc được thực hiện trước khi bật nhạc, không phải trong hoặc sau khi nghe."},
+{n:34,g:"read",q:"The word “framework” in paragraph 1 is closest in meaning to:",opts:["A. school","B. subject","C. course","D. plan"],a:3,e:"“Framework” trong ngữ cảnh này gần nghĩa với “plan” (khuôn khổ/kế hoạch)."},
+{n:35,g:"read",q:"The phrase “look forward to” in paragraph 3 is opposite in meaning to:",opts:["A. disregard","B. predict","C. expect","D. foresee"],a:0,e:"“Look forward to” = mong đợi; “disregard” = không quan tâm, phớt lờ."},
+{n:36,g:"read",q:"The word “they” in the last paragraph refers to:",opts:["A. instructors","B. performers","C. written texts","D. young learners"],a:3,e:"“They” thay cho “young learners” trong câu mở đầu đoạn cuối."},
+{n:37,g:"read",q:"Which option best paraphrases the sentence about young learners processing sounds and understanding reading habits?",opts:["A. Reviewing auditory experiences allows children to recognize patterns and boost reading speed.","B. Appreciating melodic structures dramatically improves basic text decoding skills.","C. Students’ awareness of their music listening habits translates into a better understanding of their reading processes.","D. Observing performers’ choices helps children see that reading requires deep emotional reflection."],a:2,e:"C giữ đúng ý: nhận thức cách xử lý âm thanh/âm nhạc giúp hiểu rõ hơn quá trình đọc của bản thân."},
+{n:38,g:"read",q:"Which statement is TRUE according to the passage?",opts:["A. Musical study vocabulary is strictly limited to identifying instrument names.","B. Analyzing a complex written text multiple times is compared to listening to an audio track only once.","C. The publication primarily investigates how rhythm builds school communities.","D. Music is a valuable instrument for students to understand reading skills better."],a:3,e:"Bài đọc nêu âm nhạc hỗ trợ học sinh phát triển kỹ năng đọc và các chiến lược tư duy; A, B, C đều sai."},
+{n:39,g:"read",q:"Which paragraph explains how students become more aware of their reading habits through music?",opts:["A. Paragraph 2","B. Paragraph 4","C. Paragraph 3","D. Paragraph 5"],a:3,e:"Đoạn 5 nói người học nhận ra cách mình xử lý âm thanh và từ đó hiểu rõ hơn thói quen đọc."},
+{n:40,g:"read",q:"The author’s observation that reading ideas could apply to music is stated in:",opts:["A. paragraph 2","B. paragraph 4","C. paragraph 5","D. paragraph 1"],a:3,e:"Đoạn 1 mở đầu bằng việc so sánh các chiến lược đọc hiểu với việc học và cảm thụ âm nhạc."}
+];
+const passages = {
+cloze:{title:"Đoạn văn cho câu 28–32 · The Beatles",text:"In the 1960s, the Beatles were probably the most famous pop group in the whole world. Since then, there have been a great many groups that have (28) ____ enormous fame, so it is perhaps difficult now to imagine how sensational the Beatles were at the time. They were four boys from north of England and none of them had any (29) ____ in music. The Beatles changed pop music. They were the first pop group to achieve great (30) ____ from songs they had written themselves. After that it became common for groups and singers to write their own songs.<br><br>However, the Beatles did not have a long career. Their first hit record was in 1963 and they split up in 1970. They stopped doing (31) ____ performances in 1966 because it had become too dangerous for them – their fans were so excited that they surrounded them and tried to take their clothes as souvenirs! However, today some of their songs (32) ____ as famous as they were when they first came out. Throughout the world, many people can sing part of a Beatles song if you ask them."},
+read:{title:"Bài đọc cho câu 33–40 · Music and reading skills",text:"Engaging with music and developing literacy skills share deep cognitive connections. While analyzing a modern language arts framework, an educator observed that nearly all core strategies for teaching reading could be seamlessly transferred to musical training. In her recent publication, <i>The Musical Mind</i>, she details how rhythmic activities can cultivate classroom collaboration and enhance creative writing exercises for young learners.<br><br>Engaging with an audio track, much like navigating a written text, unfolds across three distinct phases: before, during, and after. Prior to hitting play, it is highly beneficial to explore the historical background of the composer, the specific style, or the instrumentation. During the listening phase, students need to maintain deep focus to familiarize themselves with the progression. Afterward, they evaluate the piece and form critical opinions, replicating the exact analytical process used when deconstructing a short story.<br><br>Studying a specific piece of music also actively expands a student’s descriptive vocabulary. For instance, learners acquire precise terminology to describe tonal qualities, specific instruments, or complex arrangements. Listening to an audio track multiple times helps children detect hidden structural patterns, look forward to their favorite segments, and identify novel nuances — a process that directly mirrors revisiting a beloved chapter book.<br><br>Once the auditory experience concludes, students can channel their reflections through creative essays, visual illustrations, or group discussions. Instructors can easily help learners draw parallels between melodic structures and written texts by emphasizing how both forms of art require active decoding, memory retention, and an emotional connection.<br><br>When young learners become fully aware of how they process sounds — analyzing the performers’ choices, finding joy in recognizable hooks, and actively reviewing the artistic impact — they automatically gain a clearer understanding of their own reading habits. Ultimately, music serves as a powerful instrument that enables students to master complex literacy strategies and cognitive processes."}
+};
+const letters="ABCD";
+const quiz=document.getElementById("quiz");
+function render(){
+ quiz.innerHTML="";
+ let active=document.querySelector(".tab.active").dataset.group;
+ const groups=[["pron","PHẦN I · PHÁT ÂM & TRỌNG ÂM"],["vocab","PHẦN II · TỪ VỰNG & NGỮ PHÁP"],["dialog","PHẦN III · GIAO TIẾP & SẮP XẾP"],["cloze","PHẦN IV · ĐIỀN TỪ"],["read","PHẦN V · ĐỌC HIỂU"]];
+ groups.forEach(([g,title])=>{
+  const qs=questions.filter(x=>x.g===g); if(active!=="all"&&active!==g)return;
+  const h=document.createElement("h2");h.className="section-title";h.textContent=title;quiz.append(h);
+  if(passages[g]){let p=document.createElement("div");p.className="passage";p.innerHTML=`<h3>${passages[g].title}</h3><p>${passages[g].text}</p>`;quiz.append(p)}
+  qs.forEach(q=>{
+   let el=document.createElement("section");el.className="question";el.id="q"+q.n;
+   el.innerHTML=`<h3><span class="qnum">Câu ${q.n}.</span>${q.q}</h3><div class="options">${q.opts.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="q${q.n}" value="${i}"><span>${o}</span></label>`).join("")}</div><div class="toolbar"><button class="action primary check-one">Kiểm tra</button><span class="small status"></span></div><div class="feedback"></div>`;
+   el.querySelector(".check-one").onclick=()=>checkOne(q.n);
+   quiz.append(el);
+  });
+ });
+}
+function checkOne(n){
+ let q=questions.find(x=>x.n===n),el=document.getElementById("q"+n);if(el.classList.contains("locked"))return;
+ let selected=el.querySelector("input:checked");if(!selected){el.querySelector(".status").textContent="Hãy chọn một đáp án trước.";return}
+ let val=+selected.value,ok=val===q.a;el.classList.add("locked");
+ el.querySelectorAll(".opt").forEach((o,i)=>{if(i===q.a)o.classList.add("correct-answer");if(i===val&&!ok)o.classList.add("chosen-wrong")});
+ el.querySelectorAll("input").forEach(x=>x.disabled=true);
+ el.querySelector(".check-one").disabled=true;
+ let fb=el.querySelector(".feedback");fb.className="feedback show "+(ok?"correct":"wrong");
+ fb.innerHTML=`<b>${ok?"Chính xác!":"Chưa đúng."}</b> Đáp án: <b>${letters[q.a]}</b>. ${q.e}`;
+ update();
+}
+function update(){
+ let checked=questions.filter(q=>document.getElementById("q"+q.n)?.classList.contains("locked")).length;
+ let right=questions.filter(q=>{let el=document.getElementById("q"+q.n);return el?.classList.contains("locked")&&el.querySelector(`input[value="${q.a}"]`)?.checked}).length;
+ document.getElementById("done").textContent=checked+"/40";
+ document.getElementById("score").textContent=(right*.25).toFixed(2)+"/10";
+ document.getElementById("percent").textContent=(checked?Math.round(right/checked*100):0)+"%";
+ document.getElementById("bar").style.width=(checked/40*100)+"%";
+}
+document.getElementById("checkAll").onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.group==="all"));render();
+ questions.forEach(q=>{let el=document.getElementById("q"+q.n);if(!el.classList.contains("locked"))checkOne(q.n)});
+ let right=questions.filter(q=>document.getElementById("q"+q.n).querySelector(`input[value="${q.a}"]`).checked).length;
+ document.getElementById("overall").textContent=`Kết quả: ${right}/40 câu đúng · ${(right*.25).toFixed(2)}/10 điểm.`;
+};
+document.getElementById("reset").onclick=()=>{if(!confirm("Bạn muốn xóa toàn bộ đáp án và làm lại?"))return;render();update();document.getElementById("overall").textContent="";window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("tabs").onclick=e=>{let b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()};
+render();update();
+</script></body></html>
