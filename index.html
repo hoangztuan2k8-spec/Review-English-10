@@ -4,36 +4,53 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ôn tập Tiếng Anh 10 – Cuối học kì I</title>
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#17233b;--muted:#64748b;--primary:#5367e8;--soft:#edf0ff;--green:#16845b;--red:#d34c55;--line:#e4e9f2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(120deg,#394fc8,#7586f2);color:white;padding:28px 18px 34px}
-.wrap{max-width:980px;margin:auto;padding:0 16px}header h1{font-size:clamp(24px,5vw,36px);margin:0 0 6px}header p{margin:0;color:#e8ebff}
-main{padding:22px 0 60px}.panel,.question,.passage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 5px 18px #1b2c5010}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-10px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--primary)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,.action{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;background:var(--soft);color:#3343aa}.tab.active,.action.primary{background:var(--primary);color:white}.action.secondary{background:#eef2f7;color:#334155}.action:disabled{opacity:.45;cursor:not-allowed}
-.section-title{margin:26px 0 10px;font-size:20px}.hint{color:var(--muted);font-size:14px}.question h3{font-size:16px;margin:0 0 12px}.qnum{color:var(--primary);font-weight:800;margin-right:6px}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}.opt:has(input:checked){border-color:var(--primary);background:#f4f5ff}.opt input{margin-top:5px;accent-color:var(--primary)}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17233b;--muted:#68758b;--primary:#5548dc;--soft:#efedff;--green:#13845c;--red:#c94655;--line:#e4e8f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#4338ca,#7669ee);color:#fff;padding:24px 16px 30px}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}header h1{font-size:clamp(23px,5vw,34px);margin:0 0 5px}header p{margin:0;color:#e9e8ff}
+main{padding:18px 0 56px}.panel,.question,.passage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 14px;box-shadow:0 4px 16px #1b2c500c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-8px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:var(--primary)}
+.section-title{margin:24px 0 10px;font-size:19px}.hint,.small{color:var(--muted);font-size:13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab,.action{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;background:var(--soft);color:#4338a8}.tab.active,.action.primary{background:var(--primary);color:white}.action.secondary{background:#eef1f7;color:#344054}.action:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#e7eaf2;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--primary);width:0;transition:width .2s}
+.hidden{display:none!important}.result{font-size:17px;font-weight:750}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.review-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfcff}.review-card h3{font-size:15px;margin:0 0 8px}.review-card p{margin:5px 0}.formula{background:#fff;border:1px solid #e8eaf2;border-radius:9px;padding:8px 10px;margin:7px 0;font-weight:650}
+.tag{display:inline-block;background:#eeecff;color:#5145bd;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:750}
+.question h3{font-size:15px;margin:0 0 12px}.qnum{display:inline-block;background:#202b40;color:#fff;border-radius:7px;padding:3px 8px;font-size:12px;margin-right:7px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;background:#fff}.opt:has(input:checked){border-color:var(--primary);background:#f5f4ff}.opt input{margin-top:5px;accent-color:var(--primary)}
 .feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;font-size:14px}.feedback.show{display:block}.correct{background:#eaf8f1;color:#116644}.wrong{background:#fff0f0;color:#a52e39}
-.question.locked .opt{pointer-events:none;opacity:.78}.question.locked .opt.correct-answer{border-color:var(--green);background:#eaf8f1}.question.locked .opt.chosen-wrong{border-color:var(--red);background:#fff0f0}
+.question.locked .opt{pointer-events:none;opacity:.82}.question.locked .opt.correct-answer{border-color:var(--green);background:#eaf8f1}.question.locked .opt.chosen-wrong{border-color:var(--red);background:#fff0f0}
 .passage{background:#fbfcff}.passage h3{margin:0 0 8px}.passage p{margin:8px 0}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.progress{height:9px;background:#e7ebf3;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--primary);width:0;transition:width .2s}
-.hidden{display:none!important}.result{font-size:18px;font-weight:750}.small{font-size:13px;color:var(--muted)}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.section-title{scroll-margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:24px}
-@media(max-width:600px){.options{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px 4px}.panel,.question,.passage{padding:14px}}
+@media(max-width:650px){.options,.review-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px 3px}.panel,.question,.passage{padding:13px}.wrap{padding:0 12px}header{padding:20px 12px 26px}}
 </style></head>
 <body>
-<header><div class="wrap"><h1>📘 Ôn tập Tiếng Anh 10</h1><p>Cuối học kì I · Luyện tập theo Practice Test 3</p></div></header>
+<header><div class="wrap"><h1>📘 Ôn tập Tiếng Anh 10</h1><p>Cuối học kì I · Ôn tập theo từng phần và luyện Practice Test 3</p></div></header>
 <main class="wrap">
 <div class="stats"><div class="stat"><b id="done">0/40</b><span class="small">Câu đã kiểm tra</span></div><div class="stat"><b id="score">0</b><span class="small">Điểm hiện tại</span></div><div class="stat"><b id="percent">0%</b><span class="small">Tỉ lệ đúng</span></div></div>
+
+<section class="panel" id="review">
+ <div class="review-head"><div><span class="tag">ÔN TẬP KIẾN THỨC</span><h2 style="margin:6px 0 0">📚 TỔNG HỢP NỘI DUNG TRỌNG TÂM</h2><div class="hint">Chia theo từng phần để xem lại trước khi luyện đề.</div></div><button class="action secondary" id="toggleReview">Thu gọn ↑</button></div>
+ <div class="review-grid" id="reviewGrid">
+  <article class="review-card"><h3>1. Phát âm & trọng âm</h3><p><b>Phát âm:</b> Chọn từ có phần được gạch chân phát âm khác.</p><p><b>Trọng âm:</b> Xác định âm tiết được nhấn mạnh trong từ.</p><div class="formula">Hãy chú ý phần <u>gạch chân</u> trong từng lựa chọn.</div><p class="hint">Mẹo: đọc phần chữ được gạch chân, không chỉ nhìn toàn bộ từ.</p></article>
+  <article class="review-card"><h3>2. Past Simple – Quá khứ đơn</h3><div class="formula">S + was / were + ...</div><div class="formula">S + V2 / V-ed + ...</div><div class="formula">S + did not + V nguyên mẫu</div><div class="formula">Did + S + V nguyên mẫu ...?</div><p class="hint">Dấu hiệu thường gặp: yesterday, ... ago, last ..., at that time.</p></article>
+  <article class="review-card"><h3>3. Past Continuous – Quá khứ tiếp diễn</h3><div class="formula">S + was / were + V-ing</div><div class="formula">S + was / were not + V-ing</div><div class="formula">Was / Were + S + V-ing ...?</div><p class="hint">Thường dùng cho hành động đang diễn ra tại một thời điểm trong quá khứ; hay gặp when / while.</p></article>
+  <article class="review-card"><h3>4. Word Form – Dạng từ</h3><p>Xác định từ loại cần điền dựa vào vị trí và cấu trúc câu.</p><div class="formula">a / an / the + (tính từ) + danh từ</div><div class="formula">be / seem / become + tính từ</div><div class="formula">động từ + trạng từ (thường bổ nghĩa cách thực hiện)</div><p class="hint">Kiểm tra nghĩa của từ và hậu tố trước khi chọn.</p></article>
+  <article class="review-card"><h3>5. Từ vựng & ngữ pháp</h3><p>Ôn cụm từ cố định, từ đồng nghĩa – trái nghĩa, liên từ và cấu trúc động từ.</p><div class="formula">and: bổ sung · but: tương phản</div><div class="formula">so: kết quả · or: lựa chọn</div><p class="hint">Đọc cả câu để xác định quan hệ ý nghĩa trước khi chọn đáp án.</p></article>
+  <article class="review-card"><h3>6. Giao tiếp, sắp xếp & đọc hiểu</h3><p><b>Giao tiếp:</b> xác định mục đích câu nói và phản hồi phù hợp.</p><p><b>Sắp xếp:</b> tìm câu mở đầu, từ nối và câu kết.</p><p><b>Đọc hiểu:</b> đọc câu hỏi, tìm từ khóa, dò thông tin và đối chiếu ngữ cảnh.</p></article>
+ </div>
+</section>
 <div class="panel" style="margin-top:18px"><b>Hướng dẫn</b><p class="hint">Chọn đáp án cho từng câu rồi nhấn <b>Kiểm tra</b>. Sau khi kiểm tra, câu trả lời sẽ được khóa để tránh sửa đáp án; đáp án đúng và giải thích chỉ hiện sau đó. Mỗi câu đúng được 0,25 điểm (tổng 10 điểm).</p>
 <div class="progress"><span id="bar"></span></div><div class="toolbar"><button class="action primary" id="checkAll">Nộp bài / Xem kết quả</button><button class="action secondary" id="reset">Làm lại từ đầu</button></div><div id="overall" class="result"></div></div>
 <nav id="tabs"><button class="tab active" data-group="all">Tất cả (1–40)</button><button class="tab" data-group="pron">Phát âm & trọng âm</button><button class="tab" data-group="vocab">Từ vựng & ngữ pháp</button><button class="tab" data-group="dialog">Giao tiếp & sắp xếp</button><button class="tab" data-group="cloze">Điền từ</button><button class="tab" data-group="read">Đọc hiểu</button></nav>
 <div id="quiz"></div>
-</main><footer>Được biên soạn từ các trang Practice Test 3 bạn gửi.</footer>
+</main><footer>Nội dung luyện tập dựa trên file Practice Test 3 và phần ghi chép bạn gửi.</footer>
 <script>
 const questions = [
-{n:1,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. pop","B. idol","C. contest","D. top"],a:1,e:"“idol” có âm /aɪ/ ở phần gạch chân; các từ còn lại có âm /ɒ/."},
-{n:2,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. compare","B. album","C. talent","D. fan"],a:0,e:"Phần gạch chân trong “compare” phát âm khác âm /æ/ trong album, talent, fan."},
+{n:1,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. p<u>o</u>p","B. <u>i</u>dol","C. c<u>o</u>ntest","D. t<u>o</u>p"],a:1,e:"“idol” có âm /aɪ/ ở phần gạch chân; các từ còn lại có âm /ɒ/."},
+{n:2,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. comp<u>a</u>re","B. <u>a</u>lbum","C. t<u>a</u>lent","D. f<u>a</u>n"],a:0,e:"Phần gạch chân trong “compare” phát âm khác âm /æ/ trong album, talent, fan."},
 {n:3,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. contest","B. talent","C. album","D. debate"],a:3,e:"contest, talent, album nhấn âm 1; debate nhấn âm 2."},
 {n:4,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. concert","B. award","C. release","D. compose"],a:0,e:"concert nhấn âm 1; award, release, compose nhấn âm 2."},
 {n:5,g:"vocab",q:"To celebrate 60 years of the Eurovision Song Contest, Australia has been given a place in the ____.",opts:["A. end","B. stop","C. final","D. bottom"],a:2,e:"“A place in the final” = một vị trí trong vòng chung kết."},
@@ -122,5 +139,6 @@ document.getElementById("checkAll").onclick=()=>{
 };
 document.getElementById("reset").onclick=()=>{if(!confirm("Bạn muốn xóa toàn bộ đáp án và làm lại?"))return;render();update();document.getElementById("overall").textContent="";window.scrollTo({top:0,behavior:"smooth"})};
 document.getElementById("tabs").onclick=e=>{let b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()};
+document.getElementById("toggleReview").onclick=()=>{const grid=document.getElementById("reviewGrid");grid.classList.toggle("hidden");document.getElementById("toggleReview").textContent=grid.classList.contains("hidden")?"Mở rộng ↓":"Thu gọn ↑"};
 render();update();
 </script></body></html>
