@@ -22,6 +22,8 @@ main{padding:18px 0 56px}.panel,.question,.passage{background:var(--card);border
 footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:650px){.options,.review-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px 3px}.panel,.question,.passage{padding:13px}.wrap{padding:0 12px}header{padding:20px 12px 26px}}
 
+
+.check-row{margin-top:10px}.check-answer{min-width:132px}.check-answer:disabled{opacity:.55}
 [hidden]{display:none!important}
 .part-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .part-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px #1b2c500c}
@@ -141,6 +143,20 @@ const groups=[
  {id:"cloze",name:"Điền từ",desc:"Chọn từ phù hợp ngữ pháp và ngữ cảnh.",rule:"Mẹo: nhìn từ trước/sau chỗ trống, xác định từ loại, thì và quan hệ ý nghĩa."},
  {id:"read",name:"Đọc hiểu",desc:"Đọc thông báo, đoạn văn và tìm thông tin.",rule:"Mẹo: đọc câu hỏi trước, gạch từ khóa rồi dò thông tin tương ứng trong bài."}
 ];
+
+extraQuestions.push(
+{n:60,g:"cloze",q:"Last Sunday, we ____ a music show at the town hall.",opts:["A. watch","B. watched","C. watching","D. watches"],a:1,e:"Last Sunday là mốc thời gian đã kết thúc nên dùng Past Simple: watched.",why:"Past Simple: S + V2/V-ed. Với động từ có quy tắc, thường thêm -ed.",tip:"Khoanh dấu hiệu thời gian như yesterday, last week, ... ago trước khi chia động từ."},
+{n:61,g:"cloze",q:"My sister ____ the piano when I came home.",opts:["A. played","B. was playing","C. plays","D. is playing"],a:1,e:"Hành động chơi piano đang diễn ra thì hành động tôi về nhà xen vào.",why:"Past Continuous: S + was/were + V-ing; hành động ngắn xen vào thường dùng Past Simple.",tip:"Gặp when với một hành động đang diễn ra và một hành động xen vào, xem hành động kéo dài để dùng was/were + V-ing."},
+{n:62,g:"cloze",q:"They ____ to the concert because they were ill.",opts:["A. didn't go","B. don't went","C. weren't go","D. not went"],a:0,e:"Câu phủ định Past Simple dùng didn't + động từ nguyên mẫu: didn't go.",why:"S + did not (didn't) + V nguyên mẫu.",tip:"Đã có didn't thì không chia động từ phía sau thành V2."},
+{n:63,g:"cloze",q:"____ you listen to the new song yesterday?",opts:["A. Do","B. Were","C. Did","D. Are"],a:2,e:"Câu hỏi Past Simple dùng Did + S + V nguyên mẫu.",why:"Did + S + V nguyên mẫu ...?",tip:"Thấy yesterday và câu hỏi về hành động đã xảy ra, ưu tiên kiểm tra cấu trúc Did."},
+{n:64,g:"cloze",q:"The audience ____ while the singer was performing.",opts:["A. clap","B. clapped","C. were clap","D. clapping"],a:1,e:"Hành động vỗ tay được kể như một sự việc trong quá khứ; dùng Past Simple: clapped.",why:"Past Simple: S + V2/V-ed.",tip:"Đừng tự động dùng Past Continuous chỉ vì câu có while; xem động từ nào diễn tả hành động nền đang kéo dài."},
+{n:65,g:"cloze",q:"At 8 p.m. last night, we ____ for the English test.",opts:["A. studied","B. study","C. were studying","D. are studying"],a:2,e:"At 8 p.m. last night chỉ thời điểm cụ thể trong quá khứ; hành động đang diễn ra tại thời điểm đó.",why:"Past Continuous: S + was/were + V-ing.",tip:"Tìm cụm at + giờ + thời điểm quá khứ để nhận ra hành động đang diễn ra."},
+{n:66,g:"cloze",q:"The singer gave a very ____ performance.",opts:["A. impress","B. impressive","C. impressively","D. impression"],a:1,e:"Vị trí trước danh từ performance cần tính từ: impressive.",why:"Tính từ thường đứng trước danh từ để bổ nghĩa: adjective + noun.",tip:"Nhìn từ ngay sau chỗ trống. Nếu là danh từ, thường cần một tính từ phía trước."},
+{n:67,g:"cloze",q:"The music was so ____ that everyone started dancing.",opts:["A. excite","B. excited","C. exciting","D. excitement"],a:2,e:"Music là sự vật tạo cảm xúc nên dùng exciting; excited thường mô tả cảm xúc của người.",why:"-ing adjective: gây ra cảm xúc; -ed adjective: cảm thấy cảm xúc đó.",tip:"Hỏi 'thứ này gây cảm xúc hay người cảm thấy thế nào?' để phân biệt -ing và -ed."},
+{n:68,g:"cloze",q:"We stayed at home ____ it was raining heavily.",opts:["A. because","B. but","C. although","D. or"],a:0,e:"Mệnh đề sau nêu nguyên nhân ở nhà nên dùng because.",why:"because + mệnh đề (S + V) để nêu lý do.",tip:"Phân biệt because + câu với because of + danh từ/cụm danh từ."},
+{n:69,g:"cloze",q:"The band practised hard ____ they wanted to win the contest.",opts:["A. but","B. because","C. so","D. or"],a:1,e:"Mệnh đề they wanted to win the contest giải thích lý do luyện tập chăm chỉ nên dùng because.",why:"because + S + V (nguyên nhân); so + S + V (kết quả).",tip:"Thử hỏi 'vì sao?' để nhận ra mệnh đề nguyên nhân; nếu trả lời được thì thường dùng because."}
+);
+
 const bank=[...questions,...extraQuestions];
 const pronunciation = {
 1:"pop /pɒp/; idol /ˈaɪ.dəl/; contest /ˈkɒn.test/; top /tɒp/.",
@@ -167,8 +183,8 @@ function startPart(id){
  checked=new Set(); answers={};
  $("#partPicker").hidden=true; $("#review").hidden=true; $("#practice").hidden=false;
  $("#practiceTitle").textContent=currentGroup.name;
- $("#practiceHint").textContent=`12 câu được chọn ngẫu nhiên · Đảo thứ tự câu và đáp án · Ôn tập không tính điểm`;
- const passage= id==="cloze"?`<section class="passage"><b>${passages.cloze.title}</b><div>${passages.cloze.text}</div></section>`:id==="read"?`<section class="passage"><b>${passages.read.title}</b><div>${passages.read.text}</div></section>`:"";
+ $("#practiceHint").textContent=`12 câu được chọn ngẫu nhiên · Chọn đáp án rồi bấm “Xem kết quả” · Ôn tập không tính điểm`;
+ const passage= id==="read"?`<section class="passage"><b>${passages.read.title}</b><div>${passages.read.text}</div></section>`:id==="cloze"?`<section class="passage"><b>Hướng dẫn điền từ</b><div>Đọc cả câu, xác định từ loại hoặc thì cần dùng, sau đó chọn từ phù hợp với ngữ cảnh. Một số câu dựa trên đoạn văn Practice Test 3, các câu còn lại là bài luyện thêm.</div></section>`:"";
  $("#passageArea").innerHTML=passage;
  renderQuestions();
 }
@@ -180,11 +196,16 @@ function renderQuestions(){
     <div class="q-head"><span class="tag">Câu ${idx+1}</span><span class="muted">Ôn tập · Không tính điểm</span></div>
     <h3>${q.q}</h3>
     <div class="options">${opts.map((o,j)=>`<label class="option"><input type="radio" name="q${idx}" value="${o.orig}"><span>${o.html.replace(/^[A-D]\.\s*/,"")}</span></label>`).join("")}</div>
-    <p class="hint select-hint">Chọn một đáp án để xem kết quả ngay.</p>
+    <div class="check-row"><button class="action primary check-answer" type="button" data-index="${idx}" disabled>Xem kết quả</button></div>
+    <p class="hint select-hint">Chọn một đáp án rồi bấm “Xem kết quả”.</p>
     <div class="feedback" id="fb${idx}" hidden></div>
    </article>`;
  }).join("");
- document.querySelectorAll(`#questionList input[type="radio"]`).forEach(input=>input.addEventListener("change",()=>checkOne(+input.name.slice(1))));
+ document.querySelectorAll(`#questionList input[type="radio"]`).forEach(input=>input.addEventListener("change",()=>{
+   const idx=+input.name.slice(1);
+   if(!checked.has(idx))document.querySelector(`.check-answer[data-index="${idx}"]`).disabled=false;
+ }));
+ document.querySelectorAll(".check-answer").forEach(button=>button.addEventListener("click",()=>checkOne(+button.dataset.index)));
 }
 function studyTip(q){
  const notes={
@@ -221,12 +242,13 @@ function checkOne(idx){
  const correctText=q.opts[q.a].replace(/^[A-D]\.\s*/,"");
  let extra="";
  if(q.g==="pron"){
-   const guide=q.pronGuide||pronunciation[q.n]||"Hãy đọc từng từ, tập trung vào phần gạch chân; đối chiếu IPA trong phần giải thích.";
+   const guide=q.pronGuide||pronunciation[q.n]||"Hãy đọc lần lượt từng từ và chú ý âm ở phần được gạch chân; đối chiếu phần giải thích.";
    extra=`<p><b>🗣️ Cách phát âm từng lựa chọn:</b> ${guide}</p>`;
  }
  const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback "+(correct?"good":"bad");
- fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b><p><b>Bạn đã chọn:</b> ${letters[chosen]}. ${chosenText}</p>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p>${extra}${studyTip(q)}`;
- const hint=card.querySelector('.select-hint');if(hint)hint.textContent="Đã ghi nhận câu trả lời. Câu này đã được khóa.";
+ fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b><p><b>Bạn đã chọn:</b> ${letters[chosen]}. ${chosenText}</p>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p>${extra}${studyTip(q)}${q.why?`<p><b>📐 Công thức / cấu trúc áp dụng:</b> ${q.why}</p>`:""}${q.tip?`<p><b>💡 Mẹo riêng:</b> ${q.tip}</p>`:""}`;
+ const hint=card.querySelector('.select-hint');if(hint)hint.textContent="Đã xem kết quả. Câu này đã được khóa.";
+ const button=card.querySelector(".check-answer");if(button){button.disabled=true;button.textContent="Đã xem kết quả";}
 }
 function backHome(){renderHome();}
 function newSet(){startPart(currentGroup.id);}
