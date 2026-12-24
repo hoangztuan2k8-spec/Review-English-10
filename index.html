@@ -36,9 +36,9 @@ footer{text-align:center;color:var(--muted);padding:24px}
 .option{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:10px;border-radius:10px;cursor:pointer;background:#fff}
 .option input{margin-top:4px;accent-color:var(--primary)}.option:has(input:checked){border-color:var(--primary);background:var(--soft)}
 .feedback{margin-top:12px;padding:12px;border-radius:11px;font-size:14px;background:#f5f7fb;border:1px solid var(--line)}
-.feedback.good{background:#edfaf4;border-color:#bcebd3}.feedback.bad{background:#fff2f2;border-color:#f2caca}
+.feedback.good,.feedback.bad{display:block}.feedback.good{background:#edfaf4;border-color:#bcebd3}.feedback.bad{background:#fff2f2;border-color:#f2caca}
 .feedback p{margin:7px 0}.action:disabled{opacity:.6;cursor:not-allowed}.study-note{margin-top:9px;padding:10px 12px;border-radius:9px;background:#f4f2ff;color:#39317f}.option.correct-answer{border-color:var(--green);background:#eaf8f1}.option.chosen-wrong{border-color:var(--red);background:#fff0f0}
-.passage{font-size:14px;line-height:1.7}.passage div{margin-top:8px}
+.passage{font-size:14px;line-height:1.75;border-left:4px solid var(--primary);background:#fff;padding:16px 18px;margin:0 0 14px;box-shadow:0 3px 12px #1b2c5008}.passage b{display:block;color:var(--primary);font-size:15px;margin-bottom:8px}.passage div{margin-top:8px}.passage p{margin:0 0 10px}.feedback{display:none}.feedback.good,.feedback.bad{display:block}.study-note{line-height:1.65}.study-note p{margin:7px 0}.question{margin-bottom:12px}.q-head{margin-bottom:8px}.options{margin:10px 0}.check-row{margin-top:8px}
 @media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:14px}.part-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -184,7 +184,7 @@ function startPart(id){
  $("#partPicker").hidden=true; $("#review").hidden=true; $("#practice").hidden=false;
  $("#practiceTitle").textContent=currentGroup.name;
  $("#practiceHint").textContent=`12 câu được chọn ngẫu nhiên · Chọn đáp án rồi bấm “Xem kết quả” · Ôn tập không tính điểm`;
- const passage= id==="read"?`<section class="passage"><b>${passages.read.title}</b><div>${passages.read.text}</div></section>`:id==="cloze"?`<section class="passage"><b>Hướng dẫn điền từ</b><div>Đọc cả câu, xác định từ loại hoặc thì cần dùng, sau đó chọn từ phù hợp với ngữ cảnh. Một số câu dựa trên đoạn văn Practice Test 3, các câu còn lại là bài luyện thêm.</div></section>`:"";
+ const passage= id==="read"?`<section class="passage"><b>📖 ${passages.read.title}</b><div>${passages.read.text}</div><p class="hint">Đọc đoạn văn trước, sau đó làm các câu hỏi bên dưới. Một số câu đọc hiểu ngắn sẽ có đoạn thông tin ngay trong câu hỏi.</p></section>`:id==="cloze"?`<section class="passage"><b>📖 ${passages.cloze.title}</b><div>${passages.cloze.text}</div><p class="hint">Đọc đoạn văn và chọn từ/cụm từ phù hợp cho từng chỗ trống.</p></section>`:"";
  $("#passageArea").innerHTML=passage;
  renderQuestions();
 }
@@ -245,8 +245,8 @@ function checkOne(idx){
    const guide=q.pronGuide||pronunciation[q.n]||"Hãy đọc lần lượt từng từ và chú ý âm ở phần được gạch chân; đối chiếu phần giải thích.";
    extra=`<p><b>🗣️ Cách phát âm từng lựa chọn:</b> ${guide}</p>`;
  }
- const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback "+(correct?"good":"bad");
- fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b><p><b>Bạn đã chọn:</b> ${letters[chosen]}. ${chosenText}</p>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p>${extra}${studyTip(q)}${q.why?`<p><b>📐 Công thức / cấu trúc áp dụng:</b> ${q.why}</p>`:""}${q.tip?`<p><b>💡 Mẹo riêng:</b> ${q.tip}</p>`:""}`;
+ const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback show "+(correct?"good":"bad");
+ fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b><p><b>Bạn đã chọn:</b> ${letters[chosen]}. ${chosenText}</p>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích đáp án:</b> ${q.e}</p>${extra}${studyTip(q)}${q.why?`<p><b>📐 Công thức / cấu trúc áp dụng cho câu này:</b> ${q.why}</p>`:""}${q.tip?`<p><b>💡 Mẹo riêng:</b> ${q.tip}</p>`:""}<p class="hint">Chỉ câu ${idx+1} được khóa sau khi xem kết quả; các câu khác vẫn làm bình thường.</p>`;
  const hint=card.querySelector('.select-hint');if(hint)hint.textContent="Đã xem kết quả. Câu này đã được khóa.";
  const button=card.querySelector(".check-answer");if(button){button.disabled=true;button.textContent="Đã xem kết quả";}
 }
