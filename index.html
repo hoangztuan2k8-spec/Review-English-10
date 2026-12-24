@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);padding:24px}
 .feedback{margin-top:12px;padding:12px;border-radius:11px;font-size:14px;background:#f5f7fb;border:1px solid var(--line)}
 .feedback.good,.feedback.bad{display:block}.feedback.good{background:#edfaf4;border-color:#bcebd3}.feedback.bad{background:#fff2f2;border-color:#f2caca}
 .feedback p{margin:7px 0}.action:disabled{opacity:.6;cursor:not-allowed}.study-note{margin-top:9px;padding:10px 12px;border-radius:9px;background:#f4f2ff;color:#39317f}.option.correct-answer{border-color:var(--green);background:#eaf8f1}.option.chosen-wrong{border-color:var(--red);background:#fff0f0}
-.passage{font-size:14px;line-height:1.75;border-left:4px solid var(--primary);background:#fff;padding:16px 18px;margin:0 0 14px;box-shadow:0 3px 12px #1b2c5008}.passage b{display:block;color:var(--primary);font-size:15px;margin-bottom:8px}.passage div{margin-top:8px}.passage p{margin:0 0 10px}.feedback{display:none}.feedback.good,.feedback.bad{display:block}.study-note{line-height:1.65}.study-note p{margin:7px 0}.question{margin-bottom:12px}.q-head{margin-bottom:8px}.options{margin:10px 0}.check-row{margin-top:8px}
+.passage{font-size:14px;line-height:1.75;border-left:4px solid var(--primary);background:#fff;padding:16px 18px;margin:0 0 14px;box-shadow:0 3px 12px #1b2c5008}.passage b{display:block;color:var(--primary);font-size:15px;margin-bottom:8px}.passage div{margin-top:8px}.passage p{margin:0 0 10px}.feedback{display:none}.feedback.good,.feedback.bad{display:block}.study-note{display:grid;gap:9px;line-height:1.7;margin-top:12px}.study-note p{margin:0;padding:11px 13px;border-radius:11px;background:#f6f7ff;border:1px solid #e6e8ff}.study-note p:nth-child(2){background:#fff8ed;border-color:#f5e4c7}.study-note p:nth-child(3){background:#eef9f5;border-color:#d7eee5}.study-note b{display:inline-block;margin-bottom:4px;color:#39318f}.passage{line-height:1.8;padding:18px 20px;border-left:4px solid var(--primary);background:linear-gradient(135deg,#fff,#f8f7ff)}.passage h3{color:var(--primary);margin-bottom:10px}.passage p{margin:8px 0}.question{margin-bottom:12px}.q-head{margin-bottom:8px}.options{margin:10px 0}.check-row{margin-top:8px}
 @media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:14px}.part-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -99,6 +99,41 @@ footer{text-align:center;color:var(--muted);padding:24px}
 const passages = {
 cloze:{title:"Đoạn văn cho câu 28–32 · The Beatles",text:"In the 1960s, the Beatles were probably the most famous pop group in the whole world. Since then, there have been a great many groups that have (28) ____ enormous fame, so it is perhaps difficult now to imagine how sensational the Beatles were at the time. They were four boys from north of England and none of them had any (29) ____ in music. The Beatles changed pop music. They were the first pop group to achieve great (30) ____ from songs they had written themselves. After that it became common for groups and singers to write their own songs.<br><br>However, the Beatles did not have a long career. Their first hit record was in 1963 and they split up in 1970. They stopped doing (31) ____ performances in 1966 because it had become too dangerous for them – their fans were so excited that they surrounded them and tried to take their clothes as souvenirs! However, today some of their songs (32) ____ as famous as they were when they first came out. Throughout the world, many people can sing part of a Beatles song if you ask them."},
 read:{title:"Bài đọc cho câu 33–40 · Music and reading skills",text:"Engaging with music and developing literacy skills share deep cognitive connections. While analyzing a modern language arts framework, an educator observed that nearly all core strategies for teaching reading could be seamlessly transferred to musical training. In her recent publication, <i>The Musical Mind</i>, she details how rhythmic activities can cultivate classroom collaboration and enhance creative writing exercises for young learners.<br><br>Engaging with an audio track, much like navigating a written text, unfolds across three distinct phases: before, during, and after. Prior to hitting play, it is highly beneficial to explore the historical background of the composer, the specific style, or the instrumentation. During the listening phase, students need to maintain deep focus to familiarize themselves with the progression. Afterward, they evaluate the piece and form critical opinions, replicating the exact analytical process used when deconstructing a short story.<br><br>Studying a specific piece of music also actively expands a student’s descriptive vocabulary. For instance, learners acquire precise terminology to describe tonal qualities, specific instruments, or complex arrangements. Listening to an audio track multiple times helps children detect hidden structural patterns, look forward to their favorite segments, and identify novel nuances — a process that directly mirrors revisiting a beloved chapter book.<br><br>Once the auditory experience concludes, students can channel their reflections through creative essays, visual illustrations, or group discussions. Instructors can easily help learners draw parallels between melodic structures and written texts by emphasizing how both forms of art require active decoding, memory retention, and an emotional connection.<br><br>When young learners become fully aware of how they process sounds — analyzing the performers’ choices, finding joy in recognizable hooks, and actively reviewing the artistic impact — they automatically gain a clearer understanding of their own reading habits. Ultimately, music serves as a powerful instrument that enables students to master complex literacy strategies and cognitive processes."}
+};
+
+const passagePools = {
+ cloze: [
+  {title:"A School Garden Project",text:"Last month, our class started a small garden behind the library. First, we (1) ____ the soil and removed the weeds. Our teacher gave us some seeds and explained how plants (2) ____. While some students were watering the flowers, others (3) ____ labels for each plant. We hope the garden will attract butterflies because it offers food and shelter. By the end of the term, we (4) ____ our first vegetables. Everyone is excited (5) ____ the project.",questions:[
+   {n:201,g:"cloze",q:"Choose the best word for gap (1): First, we ____ the soil.",opts:["A. prepare","B. prepared","C. preparing","D. prepares"],a:1,e:"“Last month” và chuỗi hành động đã hoàn tất nên dùng quá khứ đơn.",why:"Past Simple: S + V2/V-ed.",tip:"Đọc câu trước và sau: đây là bước đầu đã xảy ra trong tháng trước, không phải thói quen hiện tại."},
+   {n:202,g:"cloze",q:"Choose the best word for gap (2): explained how plants ____.",opts:["A. grow","B. grew","C. growing","D. grows"],a:0,e:"Đây là sự thật chung về cách cây phát triển nên dùng hiện tại đơn.",why:"General truth: S + V(s/es).",tip:"Động từ trong mệnh đề chỉ sự thật khoa học thường dùng hiện tại đơn, dù động từ tường thuật ở quá khứ."},
+   {n:203,g:"cloze",q:"Choose the best word for gap (3): others ____ labels.",opts:["A. make","B. made","C. were making","D. makes"],a:2,e:"Hành động đang diễn ra cùng lúc với while some students were watering nên dùng quá khứ tiếp diễn.",why:"Past Continuous: S + was/were + V-ing.",tip:"Tìm tín hiệu while và hai hành động nền song song; kiểm tra chủ ngữ others là số nhiều nên dùng were."},
+   {n:204,g:"cloze",q:"Choose the best word for gap (4): we ____ our first vegetables.",opts:["A. harvest","B. harvested","C. will have harvested","D. harvesting"],a:2,e:"“By the end of the term” diễn tả kết quả hoàn tất trước một mốc tương lai.",why:"Future Perfect: S + will have + V3.",tip:"Nhận diện cụm by + mốc thời gian tương lai; đừng nhầm với hành động xảy ra ngay tại mốc đó."},
+   {n:205,g:"cloze",q:"Choose the best word for gap (5): excited ____ the project.",opts:["A. about","B. at","C. with","D. for"],a:0,e:"Cụm tính từ tự nhiên là excited about something.",why:"be excited about + noun/V-ing.",tip:"Học cả cụm giới từ đi cùng tính từ, không dịch từng từ riêng lẻ."}
+  ]},
+  {title:"A Community Music Day",text:"Every spring, the town holds a music day in the central park. This year, volunteers (1) ____ the event for several weeks. While the band was rehearsing, the organisers (2) ____ the stage. Visitors can join free workshops, so they do not need (3) ____ a ticket. The event was postponed last year (4) ____ the weather was terrible. The organisers hope that more young people (5) ____ part next year.",questions:[
+   {n:211,g:"cloze",q:"Choose the best word for gap (1): volunteers ____ the event for several weeks.",opts:["A. prepare","B. have been preparing","C. prepared","D. prepares"],a:1,e:"Several weeks đến hiện tại nhấn mạnh quá trình kéo dài nên dùng hiện tại hoàn thành tiếp diễn.",why:"Present Perfect Continuous: have/has been + V-ing.",tip:"Chú ý for + khoảng thời gian và ngữ cảnh hoạt động vẫn đang tiếp diễn."},
+   {n:212,g:"cloze",q:"Choose the best word for gap (2): the organisers ____ the stage.",opts:["A. decorated","B. were decorating","C. decorate","D. are decorating"],a:1,e:"Hai hành động đang diễn ra song song trong quá khứ; was rehearsing đi với were decorating.",why:"Past Continuous: was/were + V-ing.",tip:"Chủ ngữ organisers số nhiều nên dùng were, không dùng was."},
+   {n:213,g:"cloze",q:"Choose the best word for gap (3): do not need ____ a ticket.",opts:["A. buy","B. buying","C. to buy","D. bought"],a:2,e:"Cấu trúc need to do something.",why:"need + to-infinitive.",tip:"Sau need trong nghĩa 'cần làm gì' dùng to + động từ nguyên mẫu."},
+   {n:214,g:"cloze",q:"Choose the best word for gap (4): postponed ____ the weather was terrible.",opts:["A. because","B. because of","C. despite","D. however"],a:0,e:"Sau chỗ trống là mệnh đề có chủ ngữ và động từ nên dùng because.",why:"because + S + V; because of + noun phrase.",tip:"Nhìn ngay sau chỗ trống: có 'the weather was' là mệnh đề hoàn chỉnh, không phải cụm danh từ."},
+   {n:215,g:"cloze",q:"Choose the best word for gap (5): hope that more young people ____ part next year.",opts:["A. took","B. take","C. will take","D. taking"],a:2,e:"Next year là mốc tương lai nên dùng will take.",why:"Future Simple: S + will + V nguyên mẫu.",tip:"Tìm trạng từ thời gian tương lai rồi kiểm tra dạng động từ sau will."}
+  ]}
+ ],
+ read: [
+  {title:"Why Urban Trees Matter",text:"Trees make cities more comfortable places to live. Their leaves provide shade on hot days and help cool the air. Trees also absorb some pollutants and offer homes for birds and insects. However, city trees need care. Young trees must be watered regularly, and damaged branches should be removed safely. Residents can help by keeping the soil around trees clear and reporting serious damage to local services.",questions:[
+   {n:301,g:"read",q:"What is the main idea of the passage?",opts:["A. How to build city roads","B. Benefits of urban trees and how to care for them","C. Why birds leave cities","D. The history of parks"],a:1,e:"Đoạn văn vừa nêu lợi ích của cây xanh đô thị vừa nói cách chăm sóc.",tip:"Với câu hỏi ý chính, chọn phương án bao quát toàn bài, không chọn một chi tiết riêng lẻ."},
+   {n:302,g:"read",q:"According to the passage, trees help cool cities by ____.",opts:["A. producing noise","B. providing shade","C. blocking roads","D. attracting cars"],a:1,e:"Câu thứ hai nói lá cây tạo bóng mát vào những ngày nóng.",tip:"Tìm từ khóa cool the air/hot days rồi đọc câu chứa thông tin, tránh suy diễn thêm."},
+   {n:303,g:"read",q:"The word “pollutants” is closest in meaning to ____.",opts:["A. harmful substances in the environment","B. types of flowers","C. sources of water","D. pieces of furniture"],a:0,e:"Pollutants là các chất gây ô nhiễm.",tip:"Dùng ngữ cảnh 'absorb' và 'air' để đoán nghĩa; sau đó loại các lựa chọn không liên quan môi trường."},
+   {n:304,g:"read",q:"Which action can residents take?",opts:["A. Cut down every tree","B. Move birds away","C. Report serious damage","D. Stop watering young trees"],a:2,e:"Câu cuối khuyên người dân báo cho dịch vụ địa phương khi thấy cây hư hại nghiêm trọng.",tip:"Câu hỏi chi tiết thường có đáp án diễn đạt lại; dò cụm report serious damage trong đoạn."},
+   {n:305,g:"read",q:"Which statement is TRUE?",opts:["A. City trees never need care","B. Young trees should be watered regularly","C. Trees make the air hotter","D. Residents cannot help trees"],a:1,e:"Đoạn văn khẳng định cây non cần được tưới nước thường xuyên.",tip:"Với câu TRUE, kiểm tra từng phương án bằng bằng chứng; loại câu có từ tuyệt đối như never."}
+  ]},
+  {title:"Learning a New Skill",text:"Many teenagers learn new skills outside school. Some join a sports team, while others learn photography, cooking or a musical instrument. A useful way to improve is to practise regularly and set small goals. Making mistakes is a normal part of learning. Instead of giving up, learners can ask for feedback and try a different approach. Sharing progress with friends may also help them stay motivated.",questions:[
+   {n:311,g:"read",q:"What is the passage mainly about?",opts:["A. Ways teenagers can learn and improve new skills","B. Why school subjects are difficult","C. How to become a professional athlete","D. The cost of musical instruments"],a:0,e:"Các câu đều xoay quanh việc học kỹ năng mới và cách tiến bộ.",tip:"Tóm ý từng câu: ví dụ kỹ năng, cách luyện tập, thái độ với lỗi sai và động lực."},
+   {n:312,g:"read",q:"Which activity is NOT mentioned?",opts:["A. Photography","B. Cooking","C. Playing an instrument","D. Painting"],a:3,e:"Đoạn văn nêu photography, cooking và musical instrument; không nhắc painting.",tip:"Câu NOT mentioned cần đối chiếu danh sách trong bài, không chọn điều nghe có vẻ hợp lý ngoài đời."},
+   {n:313,g:"read",q:"The word “regularly” is closest in meaning to ____.",opts:["A. rarely","B. often and consistently","C. suddenly","D. carelessly"],a:1,e:"Regularly nghĩa là đều đặn, thường xuyên.",tip:"Thay từ vào câu 'practise ___' để xem lựa chọn nào giữ đúng nghĩa."},
+   {n:314,g:"read",q:"What should learners do when they make mistakes?",opts:["A. Stop learning","B. Hide their work","C. Ask for feedback and try another approach","D. Blame their teachers"],a:2,e:"Đoạn văn khuyên hỏi ý kiến góp ý và thử cách tiếp cận khác.",tip:"Tìm câu bắt đầu bằng Instead of giving up; nó nêu hành động thay thế trực tiếp."},
+   {n:315,g:"read",q:"Sharing progress with friends may help learners ____.",opts:["A. stay motivated","B. avoid all practice","C. finish school early","D. forget their goals"],a:0,e:"Câu cuối nói chia sẻ tiến độ giúp duy trì động lực.",tip:"Đọc trọn câu cuối và chú ý động từ help + object + bare infinitive."}
+  ]}
+ ]
 };
 
 const extraQuestions = [
@@ -168,8 +203,16 @@ const letters=["A","B","C","D"];
 const $=s=>document.querySelector(s);
 let currentGroup=null, activeQuestions=[], checked=new Set(), answers={};
 function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let selectedPassage=null;
 function sampleGroup(id){
  let pool=bank.filter(q=>q.g===id);
+ if(id==="cloze"||id==="read"){
+   selectedPassage=shuffle(passagePools[id])[0];
+   const passageQs=selectedPassage.questions.map(q=>({...q}));
+   const remaining=shuffle(pool).slice(0,7);
+   return shuffle([...passageQs,...remaining]).slice(0,12);
+ }
+ selectedPassage=null;
  return shuffle(pool).slice(0,12);
 }
 function renderHome(){
@@ -184,7 +227,7 @@ function startPart(id){
  $("#partPicker").hidden=true; $("#review").hidden=true; $("#practice").hidden=false;
  $("#practiceTitle").textContent=currentGroup.name;
  $("#practiceHint").textContent=`12 câu được chọn ngẫu nhiên · Chọn đáp án rồi bấm “Xem kết quả” · Ôn tập không tính điểm`;
- const passage= id==="read"?`<section class="passage"><b>📖 ${passages.read.title}</b><div>${passages.read.text}</div><p class="hint">Đọc đoạn văn trước, sau đó làm các câu hỏi bên dưới. Một số câu đọc hiểu ngắn sẽ có đoạn thông tin ngay trong câu hỏi.</p></section>`:id==="cloze"?`<section class="passage"><b>📖 ${passages.cloze.title}</b><div>${passages.cloze.text}</div><p class="hint">Đọc đoạn văn và chọn từ/cụm từ phù hợp cho từng chỗ trống.</p></section>`:"";
+ const passage= (id==="read"||id==="cloze") && selectedPassage ? `<section class="passage"><h3>📖 ${selectedPassage.title}</h3><p>${selectedPassage.text}</p><p class="hint">${id==="read"?"Đọc đoạn văn rồi chọn đáp án dựa trên thông tin trong bài.":"Đọc toàn đoạn và dùng ngữ cảnh để chọn từ phù hợp cho từng chỗ trống."}</p></section>` : "";
  $("#passageArea").innerHTML=passage;
  renderQuestions();
 }
@@ -208,21 +251,23 @@ function renderQuestions(){
  document.querySelectorAll(".check-answer").forEach(button=>button.addEventListener("click",()=>checkOne(+button.dataset.index)));
 }
 function studyTip(q){
- const notes={
-  pron:"Phát âm: so sánh đúng phần được gạch chân và đối chiếu IPA; đừng chọn chỉ vì mặt chữ giống nhau. Trọng âm: đọc từng từ thành tiếng và xác định âm tiết được nhấn (dấu ˈ đứng trước âm tiết nhấn).",
-  vocab:"Cách làm: đọc cả câu, xác định từ loại cần điền, sau đó kiểm tra nghĩa và cụm từ thường đi cùng (collocation). Với thì, tìm dấu hiệu thời gian trước khi chọn.",
-  dialog:"Cách làm: xác định chức năng câu nói (khen, mời, hỏi, đồng ý/từ chối). Khi sắp xếp, tìm lời mở đầu, câu phản hồi liên quan và câu kết; chú ý đại từ và từ nối.",
-  cloze:"Cách làm: nhìn cả phần trước và sau chỗ trống. Xác định từ loại, cấu trúc đi kèm và quan hệ nghĩa. Ví dụ: because + mệnh đề; because of + cụm danh từ; while + mệnh đề.",
-  read:"Cách làm: đọc câu hỏi trước, gạch từ khóa, tìm đoạn chứa thông tin tương ứng rồi đọc cả câu để kiểm tra ngữ cảnh. Không chọn chỉ vì thấy từ giống trong bài."
+ const formula={
+  pron:"Phát âm: đối chiếu âm IPA của đúng phần gạch chân. Trọng âm: dấu /ˈ/ đứng trước âm tiết được nhấn.",
+  vocab:"Từ vựng - ngữ pháp: xác định từ loại, nghĩa của cả câu và cấu trúc đi kèm trước khi chọn.",
+  dialog:"Giao tiếp: xác định mục đích lời nói; sắp xếp: tìm lời mở đầu, phản hồi phù hợp rồi mới đến câu kết.",
+  cloze:"Điền từ: xét từ loại, cấu trúc ngữ pháp và quan hệ nghĩa giữa hai vế câu.",
+  read:"Đọc hiểu: dùng bằng chứng trong đoạn văn; không chọn chỉ vì phương án có từ giống bài đọc."
  };
- const formulas={
-  pron:"Quy tắc: cùng chữ cái chưa chắc cùng âm. Ví dụ: ea có thể là /iː/ (sea) hoặc /e/ (bread); -ed có thể là /t/, /d/ hoặc /ɪd/.",
-  vocab:"Ghi nhớ: a/an/the + (tính từ) + danh từ; be/seem/become + tính từ; trạng từ thường bổ nghĩa cho động từ.",
-  dialog:"Mẫu lời mời: Would you like to ...? / Do you want to ...? · Nhận lời: I'd love to. · Cảm ơn lời khen: Thank you. / That's very kind of you.",
-  cloze:"Cấu trúc thường gặp: because + S + V; because of + N/V-ing; while + S + V; so that + S + can/could + V.",
-  read:"Chiến thuật: Skim (nắm ý chính) → Scan (tìm từ khóa) → đọc câu chứa bằng chứng → đối chiếu đáp án."
- };
- return `<div class="study-note"><p><b>📌 Kiến thức cần nhớ:</b> ${formulas[q.g]||""}</p><p><b>💡 Mẹo tránh chọn sai:</b> ${notes[q.g]||"Đọc kỹ câu hỏi và đối chiếu bằng chứng trước khi chọn."}</p></div>`;
+ let tip=q.tip;
+ if(!tip){
+  const explanation=(q.e||"").toLowerCase();
+  if(q.g==="pron") tip=/trọng âm|nhấn/.test(explanation)?"Đọc từng từ thành tiếng, vỗ nhịp theo âm tiết; so sánh vị trí âm nhấn thay vì nhìn độ dài từ.":"Chỉ so sánh phần được gạch chân. Đọc IPA của từng từ để tránh bị đánh lừa bởi cách viết giống nhau.";
+  else if(q.g==="cloze") tip=/because|because of/.test(explanation)?"Nhìn ngay sau chỗ trống: có S + V thì cân nhắc liên từ; có cụm danh từ thì kiểm tra giới từ.":"Thử đọc cả câu sau khi điền; kiểm tra dấu hiệu thời gian và từ đứng sát chỗ trống trước khi chốt.";
+  else if(q.g==="read") tip="Quay lại câu chứa từ khóa trong bài, đọc thêm câu trước/sau để xác nhận; loại đáp án thêm thông tin mà bài không nói.";
+  else if(q.g==="dialog") tip="Đọc câu ngay trước và sau chỗ trống; kiểm tra xem lượt lời đang hỏi, mời, cảm ơn hay phản hồi.";
+  else tip="Thử thay từng lựa chọn vào toàn câu; kiểm tra xem từ loại và cụm từ đi kèm có tự nhiên, đúng nghĩa không.";
+ }
+ return `<div class="study-note"><p><b>🧠 Kiến thức cần nhớ</b><br>${q.why||formula[q.g]||"Đọc kỹ yêu cầu và kiểm tra bằng chứng."}</p><p><b>🎯 Mẹo làm đúng dạng này</b><br>${tip}</p><p><b>🔎 Tự kiểm tra trước khi chốt</b><br>${q.g==="pron"?"Đã so sánh đúng âm/chỗ nhấn của cả bốn từ chưa?":q.g==="read"?"Có câu nào trong bài làm bằng chứng trực tiếp cho lựa chọn chưa?":q.g==="cloze"?"Từ loại, cấu trúc và ý nghĩa của câu sau khi điền đã khớp chưa?":q.g==="dialog"?"Lời đáp có đúng tình huống và nối hợp lý với lượt lời trước không?":"Từ được chọn có đúng từ loại, collocation và nghĩa trong ngữ cảnh không?"}</p></div>`;
 }
 function checkOne(idx){
  if(checked.has(idx))return;
