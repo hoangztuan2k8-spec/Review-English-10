@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn tập Tiếng Anh 10 – Cuối học kì I</title>
-<style>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ôn tập Tiếng Anh 10 – Theo từng phần</title><style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#17233b;--muted:#68758b;--primary:#5548dc;--soft:#efedff;--green:#13845c;--red:#c94655;--line:#e4e8f1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{background:linear-gradient(120deg,#4338ca,#7669ee);color:#fff;padding:24px 16px 30px}
@@ -25,30 +21,38 @@ main{padding:18px 0 56px}.panel,.question,.passage{background:var(--card);border
 #tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.section-title{scroll-margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:650px){.options,.review-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px 3px}.panel,.question,.passage{padding:13px}.wrap{padding:0 12px}header{padding:20px 12px 26px}}
+
+[hidden]{display:none!important}
+.part-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.part-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px #1b2c500c}
+.part-card:active{transform:scale(.99)}.part-icon{font-size:25px}.part-card small,.muted{color:var(--muted);font-size:12px}.start-label{color:var(--primary);font-weight:750;font-size:13px;margin-top:4px}
+.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.review-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.review-card summary{font-weight:800;cursor:pointer}.review-card p{font-size:13px}
+.practice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.option{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:10px;border-radius:10px;cursor:pointer;background:#fff}
+.option input{margin-top:4px;accent-color:var(--primary)}.option:has(input:checked){border-color:var(--primary);background:var(--soft)}
+.feedback{margin-top:12px;padding:12px;border-radius:11px;font-size:14px;background:#f5f7fb;border:1px solid var(--line)}
+.feedback.good{background:#edfaf4;border-color:#bcebd3}.feedback.bad{background:#fff2f2;border-color:#f2caca}
+.feedback p{margin:7px 0}.action:disabled{opacity:.6;cursor:not-allowed}
+.passage{font-size:14px;line-height:1.7}.passage div{margin-top:8px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:14px}.part-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div class="wrap"><h1>📘 Ôn tập Tiếng Anh 10</h1><p>Cuối học kì I · Ôn tập theo từng phần và luyện Practice Test 3</p></div></header>
+<header><div class="wrap"><h1>📘 Ôn tập Tiếng Anh 10</h1><p>Cuối học kì I · Chọn từng phần để ôn tập riêng</p></div></header>
 <main class="wrap">
-<div class="stats"><div class="stat"><b id="done">0/40</b><span class="small">Câu đã kiểm tra</span></div><div class="stat"><b id="score">0</b><span class="small">Điểm hiện tại</span></div><div class="stat"><b id="percent">0%</b><span class="small">Tỉ lệ đúng</span></div></div>
-
 <section class="panel" id="review">
- <div class="review-head"><div><span class="tag">ÔN TẬP KIẾN THỨC</span><h2 style="margin:6px 0 0">📚 TỔNG HỢP NỘI DUNG TRỌNG TÂM</h2><div class="hint">Chia theo từng phần để xem lại trước khi luyện đề.</div></div><button class="action secondary" id="toggleReview">Thu gọn ↑</button></div>
- <div class="review-grid" id="reviewGrid">
-  <article class="review-card"><h3>1. Phát âm & trọng âm</h3><p><b>Phát âm:</b> Chọn từ có phần được gạch chân phát âm khác.</p><p><b>Trọng âm:</b> Xác định âm tiết được nhấn mạnh trong từ.</p><div class="formula">Hãy chú ý phần <u>gạch chân</u> trong từng lựa chọn.</div><p class="hint">Mẹo: đọc phần chữ được gạch chân, không chỉ nhìn toàn bộ từ.</p></article>
-  <article class="review-card"><h3>2. Past Simple – Quá khứ đơn</h3><div class="formula">S + was / were + ...</div><div class="formula">S + V2 / V-ed + ...</div><div class="formula">S + did not + V nguyên mẫu</div><div class="formula">Did + S + V nguyên mẫu ...?</div><p class="hint">Dấu hiệu thường gặp: yesterday, ... ago, last ..., at that time.</p></article>
-  <article class="review-card"><h3>3. Past Continuous – Quá khứ tiếp diễn</h3><div class="formula">S + was / were + V-ing</div><div class="formula">S + was / were not + V-ing</div><div class="formula">Was / Were + S + V-ing ...?</div><p class="hint">Thường dùng cho hành động đang diễn ra tại một thời điểm trong quá khứ; hay gặp when / while.</p></article>
-  <article class="review-card"><h3>4. Word Form – Dạng từ</h3><p>Xác định từ loại cần điền dựa vào vị trí và cấu trúc câu.</p><div class="formula">a / an / the + (tính từ) + danh từ</div><div class="formula">be / seem / become + tính từ</div><div class="formula">động từ + trạng từ (thường bổ nghĩa cách thực hiện)</div><p class="hint">Kiểm tra nghĩa của từ và hậu tố trước khi chọn.</p></article>
-  <article class="review-card"><h3>5. Từ vựng & ngữ pháp</h3><p>Ôn cụm từ cố định, từ đồng nghĩa – trái nghĩa, liên từ và cấu trúc động từ.</p><div class="formula">and: bổ sung · but: tương phản</div><div class="formula">so: kết quả · or: lựa chọn</div><p class="hint">Đọc cả câu để xác định quan hệ ý nghĩa trước khi chọn đáp án.</p></article>
-  <article class="review-card"><h3>6. Giao tiếp, sắp xếp & đọc hiểu</h3><p><b>Giao tiếp:</b> xác định mục đích câu nói và phản hồi phù hợp.</p><p><b>Sắp xếp:</b> tìm câu mở đầu, từ nối và câu kết.</p><p><b>Đọc hiểu:</b> đọc câu hỏi, tìm từ khóa, dò thông tin và đối chiếu ngữ cảnh.</p></article>
- </div>
+ <div class="review-head"><div><span class="tag">KIẾN THỨC TRỌNG TÂM</span><h2>📚 Công thức & ghi nhớ</h2><p class="hint">Chọn từng mục để mở kiến thức cần ôn.</p></div><button class="action secondary" id="reviewToggle">Ẩn nội dung ôn tập</button></div>
+ <div id="reviewContent" class="review-list"></div>
 </section>
-<div class="panel" style="margin-top:18px"><b>Hướng dẫn</b><p class="hint">Chọn đáp án cho từng câu rồi nhấn <b>Kiểm tra</b>. Sau khi kiểm tra, câu trả lời sẽ được khóa để tránh sửa đáp án; đáp án đúng và giải thích chỉ hiện sau đó. Mỗi câu đúng được 0,25 điểm (tổng 10 điểm).</p>
-<div class="progress"><span id="bar"></span></div><div class="toolbar"><button class="action primary" id="checkAll">Nộp bài / Xem kết quả</button><button class="action secondary" id="reset">Làm lại từ đầu</button></div><div id="overall" class="result"></div></div>
-<nav id="tabs"><button class="tab active" data-group="all">Tất cả (1–40)</button><button class="tab" data-group="pron">Phát âm & trọng âm</button><button class="tab" data-group="vocab">Từ vựng & ngữ pháp</button><button class="tab" data-group="dialog">Giao tiếp & sắp xếp</button><button class="tab" data-group="cloze">Điền từ</button><button class="tab" data-group="read">Đọc hiểu</button></nav>
-<div id="quiz"></div>
-</main><footer>Nội dung luyện tập dựa trên file Practice Test 3 và phần ghi chép bạn gửi.</footer>
-<script>
-const questions = [
+<section class="panel" id="partPicker"><h2>🎯 Chọn phần muốn ôn</h2><p class="hint">Mỗi lượt có 12 câu được chọn ngẫu nhiên. Đây là chế độ ôn tập, không cộng điểm.</p><div id="partCards" class="part-grid"></div></section>
+<section id="practice" hidden>
+ <div class="panel practice-head"><div><span class="tag">ÔN TẬP · KHÔNG TÍNH ĐIỂM</span><h2 id="practiceTitle"></h2><p id="practiceHint" class="hint"></p></div><div><button class="action secondary" id="backHome">← Chọn phần khác</button> <button class="action primary" id="newSet">↻ Bộ câu hỏi mới</button></div></div>
+ <div id="passageArea"></div><div id="questionList"></div>
+</section>
+</main><footer>Dựa trên bộ câu hỏi Practice Test 3 và nội dung ghi chép Tiếng Anh 10.</footer>
+<script>const questions = [
 {n:1,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. p<u>o</u>p","B. <u>i</u>dol","C. c<u>o</u>ntest","D. t<u>o</u>p"],a:1,e:"“idol” có âm /aɪ/ ở phần gạch chân; các từ còn lại có âm /ɒ/."},
 {n:2,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. comp<u>a</u>re","B. <u>a</u>lbum","C. t<u>a</u>lent","D. f<u>a</u>n"],a:0,e:"Phần gạch chân trong “compare” phát âm khác âm /æ/ trong album, talent, fan."},
 {n:3,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. contest","B. talent","C. album","D. debate"],a:3,e:"contest, talent, album nhấn âm 1; debate nhấn âm 2."},
@@ -94,51 +98,123 @@ const passages = {
 cloze:{title:"Đoạn văn cho câu 28–32 · The Beatles",text:"In the 1960s, the Beatles were probably the most famous pop group in the whole world. Since then, there have been a great many groups that have (28) ____ enormous fame, so it is perhaps difficult now to imagine how sensational the Beatles were at the time. They were four boys from north of England and none of them had any (29) ____ in music. The Beatles changed pop music. They were the first pop group to achieve great (30) ____ from songs they had written themselves. After that it became common for groups and singers to write their own songs.<br><br>However, the Beatles did not have a long career. Their first hit record was in 1963 and they split up in 1970. They stopped doing (31) ____ performances in 1966 because it had become too dangerous for them – their fans were so excited that they surrounded them and tried to take their clothes as souvenirs! However, today some of their songs (32) ____ as famous as they were when they first came out. Throughout the world, many people can sing part of a Beatles song if you ask them."},
 read:{title:"Bài đọc cho câu 33–40 · Music and reading skills",text:"Engaging with music and developing literacy skills share deep cognitive connections. While analyzing a modern language arts framework, an educator observed that nearly all core strategies for teaching reading could be seamlessly transferred to musical training. In her recent publication, <i>The Musical Mind</i>, she details how rhythmic activities can cultivate classroom collaboration and enhance creative writing exercises for young learners.<br><br>Engaging with an audio track, much like navigating a written text, unfolds across three distinct phases: before, during, and after. Prior to hitting play, it is highly beneficial to explore the historical background of the composer, the specific style, or the instrumentation. During the listening phase, students need to maintain deep focus to familiarize themselves with the progression. Afterward, they evaluate the piece and form critical opinions, replicating the exact analytical process used when deconstructing a short story.<br><br>Studying a specific piece of music also actively expands a student’s descriptive vocabulary. For instance, learners acquire precise terminology to describe tonal qualities, specific instruments, or complex arrangements. Listening to an audio track multiple times helps children detect hidden structural patterns, look forward to their favorite segments, and identify novel nuances — a process that directly mirrors revisiting a beloved chapter book.<br><br>Once the auditory experience concludes, students can channel their reflections through creative essays, visual illustrations, or group discussions. Instructors can easily help learners draw parallels between melodic structures and written texts by emphasizing how both forms of art require active decoding, memory retention, and an emotional connection.<br><br>When young learners become fully aware of how they process sounds — analyzing the performers’ choices, finding joy in recognizable hooks, and actively reviewing the artistic impact — they automatically gain a clearer understanding of their own reading habits. Ultimately, music serves as a powerful instrument that enables students to master complex literacy strategies and cognitive processes."}
 };
-const letters="ABCD";
-const quiz=document.getElementById("quiz");
-function render(){
- quiz.innerHTML="";
- let active=document.querySelector(".tab.active").dataset.group;
- const groups=[["pron","PHẦN I · PHÁT ÂM & TRỌNG ÂM"],["vocab","PHẦN II · TỪ VỰNG & NGỮ PHÁP"],["dialog","PHẦN III · GIAO TIẾP & SẮP XẾP"],["cloze","PHẦN IV · ĐIỀN TỪ"],["read","PHẦN V · ĐỌC HIỂU"]];
- groups.forEach(([g,title])=>{
-  const qs=questions.filter(x=>x.g===g); if(active!=="all"&&active!==g)return;
-  const h=document.createElement("h2");h.className="section-title";h.textContent=title;quiz.append(h);
-  if(passages[g]){let p=document.createElement("div");p.className="passage";p.innerHTML=`<h3>${passages[g].title}</h3><p>${passages[g].text}</p>`;quiz.append(p)}
-  qs.forEach(q=>{
-   let el=document.createElement("section");el.className="question";el.id="q"+q.n;
-   el.innerHTML=`<h3><span class="qnum">Câu ${q.n}.</span>${q.q}</h3><div class="options">${q.opts.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="q${q.n}" value="${i}"><span>${o}</span></label>`).join("")}</div><div class="toolbar"><button class="action primary check-one">Kiểm tra</button><span class="small status"></span></div><div class="feedback"></div>`;
-   el.querySelector(".check-one").onclick=()=>checkOne(q.n);
-   quiz.append(el);
-  });
- });
-}
-function checkOne(n){
- let q=questions.find(x=>x.n===n),el=document.getElementById("q"+n);if(el.classList.contains("locked"))return;
- let selected=el.querySelector("input:checked");if(!selected){el.querySelector(".status").textContent="Hãy chọn một đáp án trước.";return}
- let val=+selected.value,ok=val===q.a;el.classList.add("locked");
- el.querySelectorAll(".opt").forEach((o,i)=>{if(i===q.a)o.classList.add("correct-answer");if(i===val&&!ok)o.classList.add("chosen-wrong")});
- el.querySelectorAll("input").forEach(x=>x.disabled=true);
- el.querySelector(".check-one").disabled=true;
- let fb=el.querySelector(".feedback");fb.className="feedback show "+(ok?"correct":"wrong");
- fb.innerHTML=`<b>${ok?"Chính xác!":"Chưa đúng."}</b> Đáp án: <b>${letters[q.a]}</b>. ${q.e}`;
- update();
-}
-function update(){
- let checked=questions.filter(q=>document.getElementById("q"+q.n)?.classList.contains("locked")).length;
- let right=questions.filter(q=>{let el=document.getElementById("q"+q.n);return el?.classList.contains("locked")&&el.querySelector(`input[value="${q.a}"]`)?.checked}).length;
- document.getElementById("done").textContent=checked+"/40";
- document.getElementById("score").textContent=(right*.25).toFixed(2)+"/10";
- document.getElementById("percent").textContent=(checked?Math.round(right/checked*100):0)+"%";
- document.getElementById("bar").style.width=(checked/40*100)+"%";
-}
-document.getElementById("checkAll").onclick=()=>{
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.group==="all"));render();
- questions.forEach(q=>{let el=document.getElementById("q"+q.n);if(!el.classList.contains("locked"))checkOne(q.n)});
- let right=questions.filter(q=>document.getElementById("q"+q.n).querySelector(`input[value="${q.a}"]`).checked).length;
- document.getElementById("overall").textContent=`Kết quả: ${right}/40 câu đúng · ${(right*.25).toFixed(2)}/10 điểm.`;
+
+const extraQuestions = [
+{n:41,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. m<u>u</u>sic","B. <u>u</u>mbrella","C. s<u>u</u>n","D. c<u>u</u>t"],a:0,e:"music có âm /juː/; umbrella, sun, cut có âm /ʌ/.",pronGuide:"music /ˈmjuː.zɪk/; umbrella /ʌmˈbrel.ə/; sun /sʌn/; cut /kʌt/."},
+{n:42,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. <u>ch</u>orus","B. <u>ch</u>air","C. <u>ch</u>ild","D. <u>ch</u>eese"],a:0,e:"chorus có ch phát âm /k/; các từ còn lại có ch phát âm /tʃ/.",pronGuide:"chorus /ˈkɔː.rəs/; chair /tʃeər/; child /tʃaɪld/; cheese /tʃiːz/."},
+{n:43,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. play<u>ed</u>","B. watch<u>ed</u>","C. want<u>ed</u>","D. need<u>ed</u>"],a:0,e:"played có đuôi -ed phát âm /d/; watched /t/; wanted và needed /ɪd/.",pronGuide:"played /pleɪd/; watched /wɒtʃt/; wanted /ˈwɒn.tɪd/; needed /ˈniː.dɪd/."},
+{n:44,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. h<u>o</u>me","B. l<u>o</u>ve","C. n<u>o</u>te","D. cl<u>o</u>se"],a:1,e:"love có âm /ʌ/; home, note, close có âm /əʊ/ (Anh-Anh).",pronGuide:"home /həʊm/; love /lʌv/; note /nəʊt/; close /kləʊz/."},
+{n:45,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. enjoy","B. prefer","C. listen","D. relax"],a:2,e:"listen nhấn âm 1; enjoy, prefer, relax nhấn âm 2.",pronGuide:"enjoy /ɪnˈdʒɔɪ/; prefer /prɪˈfɜːr/; listen /ˈlɪs.ən/; relax /rɪˈlæks/."},
+{n:46,g:"pron",q:"Chọn từ có vị trí trọng âm khác.",opts:["A. musician","B. wonderful","C. popular","D. difficult"],a:0,e:"musician nhấn âm 2; wonderful, popular, difficult nhấn âm 1.",pronGuide:"musician /mjuˈzɪʃ.ən/; wonderful /ˈwʌn.də.fəl/; popular /ˈpɒp.jə.lər/; difficult /ˈdɪf.ɪ.kəlt/."},
+{n:47,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. s<u>ea</u>","B. t<u>ea</u>","C. br<u>ea</u>d","D. m<u>ea</u>t"],a:2,e:"bread có ea phát âm /e/; sea, tea, meat có âm /iː/.",pronGuide:"sea /siː/; tea /tiː/; bread /bred/; meat /miːt/."},
+{n:48,g:"pron",q:"Chọn từ có phần gạch chân phát âm khác.",opts:["A. <u>th</u>ink","B. <u>th</u>ank","C. <u>th</u>is","D. <u>th</u>in"],a:2,e:"this có th phát âm /ð/; think, thank, thin có /θ/.",pronGuide:"think /θɪŋk/; thank /θæŋk/; this /ðɪs/; thin /θɪn/."},
+
+{n:49,g:"vocab",q:"The singer gave an amazing live ____ at the music festival.",opts:["A. performance","B. performer","C. perform","D. performing"],a:0,e:"live performance = màn trình diễn trực tiếp.",},
+{n:50,g:"vocab",q:"The audience clapped loudly to show their ____.",opts:["A. appreciate","B. appreciation","C. appreciative","D. appreciatively"],a:1,e:"Sau tính từ sở hữu their cần danh từ: appreciation (sự trân trọng)."},
+{n:51,g:"vocab",q:"The band became famous ____ its unique style of music.",opts:["A. because","B. because of","C. although","D. despite"],a:1,e:"because of + cụm danh từ; because + mệnh đề."},
+{n:52,g:"vocab",q:"She is interested ____ learning to play the guitar.",opts:["A. on","B. at","C. in","D. for"],a:2,e:"Cấu trúc: be interested in + danh từ/V-ing."},
+
+{n:53,g:"dialog",q:"A: “Would you like to come to our school concert?” B: ____",opts:["A. I’d love to. What time does it start?","B. I don’t like your school.","C. It was yesterday.","D. You must sing."],a:0,e:"Đây là lời mời; đáp lại phù hợp là đồng ý và hỏi thêm thông tin."},
+{n:54,g:"dialog",q:"A: “Your performance was wonderful!” B: ____",opts:["A. Never mind.","B. Thank you. That’s very kind of you.","C. I disagree with you.","D. Here you are."],a:1,e:"Khi nhận lời khen, có thể cảm ơn: “Thank you. That’s very kind of you.”"},
+{n:55,g:"dialog",q:"A: “What kind of music do you enjoy?” B: ____",opts:["A. I enjoy pop music because it is lively.","B. At the music room.","C. It starts at seven.","D. Yes, I do yesterday."],a:0,e:"Câu hỏi What kind of music hỏi về thể loại nhạc; câu trả lời nêu thể loại và lý do."},
+{n:56,g:"dialog",q:"Sắp xếp các câu để tạo đoạn hội thoại hợp lý: (1) Thanks, I’d love to. (2) Are you free this Saturday? (3) We’re going to a music show. (4) Would you like to join us?",opts:["A. 2 – 3 – 4 – 1","B. 1 – 2 – 3 – 4","C. 3 – 2 – 1 – 4","D. 4 – 1 – 2 – 3"],a:0,e:"Hỏi thời gian rảnh → nêu kế hoạch → đưa lời mời → nhận lời."},
+{n:57,g:"dialog",q:"Sắp xếp email: (1) Best wishes, (2) Dear Mai, (3) I’m writing to invite you to my birthday party. (4) It will be at 6 p.m. on Sunday. (5) Please let me know if you can come.",opts:["A. 2 – 3 – 4 – 5 – 1","B. 3 – 2 – 5 – 4 – 1","C. 2 – 4 – 3 – 1 – 5","D. 1 – 2 – 3 – 4 – 5"],a:0,e:"Email thường bắt đầu bằng lời chào, nêu mục đích, thông tin, lời đề nghị phản hồi và kết thư."},
+
+{n:58,g:"cloze",q:"Choose the best word: Music can have a positive ____ on people's mood.",opts:["A. effect","B. affect","C. effective","D. effectively"],a:0,e:"Sau tính từ positive cần danh từ effect (tác động).",},
+{n:59,g:"cloze",q:"Choose the best word: Many students listen to music ____ they do their homework.",opts:["A. while","B. because of","C. despite","D. so that"],a:0,e:"while + mệnh đề diễn tả hai hành động xảy ra đồng thời."},
+{n:60,g:"cloze",q:"Choose the best word: The festival was cancelled ____ the heavy rain.",opts:["A. because","B. because of","C. although","D. but"],a:1,e:"because of + cụm danh từ “the heavy rain”."},
+{n:61,g:"cloze",q:"Choose the best word: The singer has practised every day ____ she can perform confidently.",opts:["A. so that","B. although","C. but","D. or"],a:0,e:"so that + mệnh đề diễn tả mục đích."},
+{n:62,g:"cloze",q:"Choose the best word: The concert ____ at 8 p.m. last night.",opts:["A. begins","B. began","C. has begun","D. beginning"],a:1,e:"Dấu hiệu last night → quá khứ đơn; begin → began."},
+{n:63,g:"cloze",q:"Choose the best word: By the time we arrived, the show ____.",opts:["A. starts","B. has started","C. had started","D. is starting"],a:2,e:"Một hành động xảy ra trước một thời điểm/hành động khác trong quá khứ → quá khứ hoàn thành."},
+{n:64,g:"cloze",q:"Choose the best word: The musicians were tired, ____ they continued playing.",opts:["A. so","B. but","C. because","D. or"],a:1,e:"but nối hai ý tương phản: mệt nhưng vẫn tiếp tục chơi."},
+
+{n:65,g:"read",q:"Read the notice: “The school music club meets in Room 12 every Wednesday at 4 p.m.” Where does the club meet?",opts:["A. In Room 12","B. In the library","C. In the hall","D. In the music shop"],a:0,e:"Thông báo ghi rõ câu lạc bộ họp ở Room 12."},
+{n:66,g:"read",q:"Read the notice: “Students must register before Friday if they want to perform at the school concert.” What must students do?",opts:["A. Buy a ticket","B. Register before Friday","C. Bring an instrument on Monday","D. Pay after the concert"],a:1,e:"Từ khóa must register before Friday cho biết yêu cầu đăng ký trước thứ Sáu."},
+{n:67,g:"read",q:"Read: “Linh listens to classical music when she needs to concentrate. She prefers it because it has a calm rhythm.” Why does Linh listen to classical music?",opts:["A. It is popular","B. It helps her concentrate","C. Her friends ask her to","D. It is very loud"],a:1,e:"Câu đầu nêu mục đích: when she needs to concentrate."},
+{n:68,g:"read",q:"Read: “The charity concert raised money for children in need. Local bands performed, and many families attended.” What was the purpose of the concert?",opts:["A. To choose a new band","B. To teach music","C. To raise money for children","D. To celebrate a birthday"],a:2,e:"Câu đầu nói rõ buổi hòa nhạc gây quỹ giúp trẻ em cần hỗ trợ."}
+];
+
+const groups=[
+ {id:"pron",name:"Phát âm & trọng âm",desc:"Nhận diện âm, IPA và trọng âm.",rule:"Mẹo: đọc đúng phần được gạch chân; so sánh âm IPA. Với trọng âm, đọc rõ âm tiết được nhấn."},
+ {id:"vocab",name:"Từ vựng & ngữ pháp",desc:"Từ vựng chủ đề âm nhạc, cụm từ và cấu trúc câu.",rule:"Mẹo: đọc toàn bộ câu, xác định từ loại, nghĩa và cấu trúc đi kèm trước khi chọn."},
+ {id:"dialog",name:"Giao tiếp & sắp xếp",desc:"Chọn phản hồi phù hợp và sắp xếp hội thoại/email.",rule:"Mẹo: xác định mục đích lời nói; với sắp xếp, tìm câu mở đầu, từ nối và câu kết."},
+ {id:"cloze",name:"Điền từ",desc:"Chọn từ phù hợp ngữ pháp và ngữ cảnh.",rule:"Mẹo: nhìn từ trước/sau chỗ trống, xác định từ loại, thì và quan hệ ý nghĩa."},
+ {id:"read",name:"Đọc hiểu",desc:"Đọc thông báo, đoạn văn và tìm thông tin.",rule:"Mẹo: đọc câu hỏi trước, gạch từ khóa rồi dò thông tin tương ứng trong bài."}
+];
+const bank=[...questions,...extraQuestions];
+const pronunciation = {
+1:"pop /pɒp/; idol /ˈaɪ.dəl/; contest /ˈkɒn.test/; top /tɒp/.",
+2:"compare /kəmˈpeər/; album /ˈæl.bəm/; talent /ˈtæl.ənt/; fan /fæn/.",
+3:"contest /ˈkɒn.test/; talent /ˈtæl.ənt/; album /ˈæl.bəm/; debate /dɪˈbeɪt/.",
+4:"concert /ˈkɒn.sət/; award /əˈwɔːd/; release /rɪˈliːs/; compose /kəmˈpəʊz/."
 };
-document.getElementById("reset").onclick=()=>{if(!confirm("Bạn muốn xóa toàn bộ đáp án và làm lại?"))return;render();update();document.getElementById("overall").textContent="";window.scrollTo({top:0,behavior:"smooth"})};
-document.getElementById("tabs").onclick=e=>{let b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()};
-document.getElementById("toggleReview").onclick=()=>{const grid=document.getElementById("reviewGrid");grid.classList.toggle("hidden");document.getElementById("toggleReview").textContent=grid.classList.contains("hidden")?"Mở rộng ↓":"Thu gọn ↑"};
-render();update();
+const letters=["A","B","C","D"];
+const $=s=>document.querySelector(s);
+let currentGroup=null, activeQuestions=[], checked=new Set(), answers={};
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sampleGroup(id){
+ let pool=bank.filter(q=>q.g===id);
+ return shuffle(pool).slice(0,12);
+}
+function renderHome(){
+ $("#partPicker").hidden=false; $("#practice").hidden=true; $("#review").hidden=false;
+ $("#partCards").innerHTML=groups.map(g=>`<button class="part-card" data-id="${g.id}"><span class="part-icon">${({pron:"🔊",vocab:"📖",dialog:"💬",cloze:"✍️",read:"📚"})[g.id]}</span><b>${g.name}</b><small>${g.desc}</small><span class="start-label">Chọn phần này →</span></button>`).join("");
+ document.querySelectorAll(".part-card").forEach(b=>b.addEventListener("click",()=>startPart(b.dataset.id)));
+}
+function startPart(id){
+ currentGroup=groups.find(g=>g.id===id);
+ activeQuestions=sampleGroup(id);
+ checked=new Set(); answers={};
+ $("#partPicker").hidden=true; $("#review").hidden=true; $("#practice").hidden=false;
+ $("#practiceTitle").textContent=currentGroup.name;
+ $("#practiceHint").textContent=`12 câu được chọn ngẫu nhiên · Đảo thứ tự câu và đáp án · Ôn tập không tính điểm`;
+ const passage= id==="cloze"?`<section class="passage"><b>${passages.cloze.title}</b><div>${passages.cloze.text}</div></section>`:id==="read"?`<section class="passage"><b>${passages.read.title}</b><div>${passages.read.text}</div></section>`:"";
+ $("#passageArea").innerHTML=passage;
+ renderQuestions();
+}
+function renderQuestions(){
+ $("#questionList").innerHTML=activeQuestions.map((q,idx)=>{
+   const opts=shuffle(q.opts.map((html,orig)=>({html,orig})));
+   q._opts=opts;
+   return `<article class="question" id="q${idx}">
+    <div class="q-head"><span class="tag">Câu ${idx+1}</span><span class="muted">Ôn tập · Không tính điểm</span></div>
+    <h3>${q.q}</h3>
+    <div class="options">${opts.map((o,j)=>`<label class="option"><input type="radio" name="q${idx}" value="${o.orig}"><span>${o.html.replace(/^[A-D]\.\s*/,"")}</span></label>`).join("")}</div>
+    <button class="action primary check-one" data-idx="${idx}">Kiểm tra</button>
+    <div class="feedback" id="fb${idx}" hidden></div>
+   </article>`;
+ }).join("");
+ document.querySelectorAll(".check-one").forEach(b=>b.addEventListener("click",()=>checkOne(+b.dataset.idx)));
+}
+function checkOne(idx){
+ if(checked.has(idx))return;
+ const selected=document.querySelector(`input[name="q${idx}"]:checked`);
+ if(!selected){alert("Bạn hãy chọn một đáp án trước nhé.");return;}
+ const q=activeQuestions[idx], chosen=+selected.value, correct=chosen===q.a;
+ checked.add(idx);
+ document.querySelectorAll(`input[name="q${idx}"]`).forEach(x=>x.disabled=true);
+ const btn=document.querySelector(`.check-one[data-idx="${idx}"]`);btn.disabled=true;btn.textContent="Đã kiểm tra";
+ const fb=$("#fb"+idx);fb.hidden=false;fb.className="feedback "+(correct?"good":"bad");
+ const correctText=q.opts[q.a].replace(/^[A-D]\.\s*/,"");
+ let extra="";
+ if(q.g==="pron"){
+   const guide=q.pronGuide||pronunciation[q.n]||q.e;
+   extra=`<p><b>Cách phát âm:</b> ${guide}</p><p class="hint">IPA: /.../ là ký hiệu phiên âm quốc tế. Phần gạch chân là phần cần tập trung đọc.</p>`;
+ }
+ fb.innerHTML=`<b>${correct?"✓ Chính xác!":"✗ Chưa đúng."}</b>${correct?"":`<p><b>Đáp án đúng:</b> ${letters[q.a]}. ${correctText}</p>`}<p><b>Giải thích:</b> ${q.e}</p><p><b>Ghi nhớ:</b> ${currentGroup.rule}</p>${extra}`;
+}
+function backHome(){renderHome();}
+function newSet(){startPart(currentGroup.id);}
+function showReview(){
+ $("#review").hidden=false;
+ $("#reviewContent").innerHTML=groups.map(g=>`<details class="review-card"><summary>${g.name}</summary><p>${g.desc}</p><p>${g.rule}</p>${g.id==="pron"?`<div class="formula">/ɒ/ · /æ/ · /aɪ/ · /iː/ · /θ/ · /ð/</div><p>Luôn chú ý phần <u>gạch chân</u> trong từ.</p>`:g.id==="vocab"?`<div class="formula">Past Simple: S + V2/V-ed</div><div class="formula">Past Continuous: S + was/were + V-ing</div><div class="formula">because + mệnh đề · because of + cụm danh từ</div>`:g.id==="dialog"?`<div class="formula">Invitation: Would you like to ...? · Response: I'd love to.</div><div class="formula">Email: Greeting → Purpose → Details → Closing</div>`:g.id==="cloze"?`<div class="formula">and: bổ sung · but: tương phản · so: kết quả · or: lựa chọn</div><div class="formula">while + mệnh đề · because of + cụm danh từ</div>`:`<div class="formula">Skim → Scan keywords → Find evidence → Check context</div>`}</details>`).join("");
+}
+$("#backHome").addEventListener("click",backHome);
+$("#newSet").addEventListener("click",newSet);
+$("#reviewToggle").addEventListener("click",()=>{
+ const content=$("#reviewContent");
+ content.hidden=!content.hidden;
+ $("#reviewToggle").textContent=content.hidden?"Hiện nội dung ôn tập":"Ẩn nội dung ôn tập";
+});
+renderHome();showReview();
 </script></body></html>
